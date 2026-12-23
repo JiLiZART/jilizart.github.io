@@ -24,7 +24,7 @@ npm run astro    # Astro CLI (e.g. npm run astro -- add <integration>)
 
 ## Deploy
 
-`.github/workflows/ghpages.yml` builds and deploys to **GitHub Pages** on every push to `main` (uploads `./dist`). No staging — a merge to `main` ships to production.
+Cloudflare Pages builds `main` and serves both domains from one project: English from `dist/`, Russian from `dist/_ru/`, picked by hostname in `functions/_middleware.js`. See `docs/deploy-cloudflare.md`. No staging — a merge to `main` ships to production.
 
 ## Architecture
 
