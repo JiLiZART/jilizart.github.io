@@ -6,65 +6,79 @@ import { ClientRouter } from "astro:transitions";
 import Posthog from "../components/Posthog.astro";
 import { t, LANG } from "@/helpers/t";
 
+import { TECH } from "@/data/tech";
+
 interface Props {
   title?: string;
   description?: string;
-  ogImage?: string;
+  /** Extra schema.org node for this page (e.g. BlogPosting). */
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title = t("meta.homeTitle"),
   description = t("meta.defaultDescription"),
+  jsonLd,
 } = Astro.props;
 
-const canonical = LANG === "ru" ? "https://artkost.ru" : "https://artkost.dev";
+const SITES = { en: "https://artkost.dev", ru: "https://artkost.ru" };
+const site = SITES[LANG === "ru" ? "ru" : "en"];
+const path = Astro.url.pathname;
+const canonical = site + path;
 const ogLocale = LANG === "ru" ? "ru_RU" : "en_US";
-const twitterDomain = LANG === "ru" ? "artkost.ru" : "artkost.dev";
+const twitterDomain = new URL(site).hostname;
+const ogImage = site + (LANG === "ru" ? "/og-ru.png" : "/og.png");
 
-const personLd = LANG === "ru"
-  ? {
-      "@context": "https://json-ld.org/contexts/person.jsonld",
-      name: "Николай Костюрин",
-      nickname: "jilizart",
-      born: "1989-12-29",
-      email: "mailto:nk@artkost.ru",
-      url: "https://artkost.ru",
-      jobTitle: "JavaScript Разработчик",
-      image: "https://artkost.ru/profile.jpeg",
-      homepage: "https://artkost.ru",
-      sameAs: [
-        "https://github.com/jilizart",
-        "https://x.com/jilizart",
-        "https://linkedin.com/in/nkostyurin",
-        "https://t.me/jilizart",
-        "https://twitter.com/jilizart",
-      ],
-    }
-  : {
-      "@context": "https://json-ld.org/contexts/person.jsonld",
-      name: "Nikolay Kosturin",
-      nickname: "jilizart",
-      born: "1989-12-29",
-      email: "mailto:nk@artkost.dev",
-      url: "https://artkost.dev",
-      jobTitle: "JavaScript Developer",
-      image: "https://artkost.dev/profile.jpeg",
-      homepage: "https://artkost.dev",
-      sameAs: [
-        "https://github.com/jilizart",
-        "https://x.com/jilizart",
-        "https://linkedin.com/in/nkostyurin",
-        "https://t.me/jilizart",
-        "https://twitter.com/jilizart",
-      ],
-    };
+// One identity for both domains, so search engines and LLMs merge them into a single person.
+const PERSON_ID = "https://artkost.dev/#person";
+const person = {
+  "@type": "Person",
+  "@id": PERSON_ID,
+  name: t("site.name"),
+  alternateName: ["Nikolay Kosturin", "Николай Костюрин", "jilizart"],
+  birthDate: "1989-12-29",
+  email: "mailto:nk@artkost.dev",
+  url: site,
+  image: site + "/profile.jpeg",
+  jobTitle: t("overview.role"),
+  worksFor: { "@type": "Organization", name: "Hodl Hodl", url: "https://hodlhodl.com" },
+  description: t("meta.defaultDescription"),
+  knowsLanguage: ["en", "ru"],
+  knowsAbout: [
+    ...TECH.map((x) => x.name),
+    "Frontend infrastructure",
+    "Web performance",
+    "Open source",
+    "AI-assisted software development",
+  ],
+  sameAs: [
+    "https://github.com/jilizart",
+    "https://x.com/jilizart",
+    "https://linkedin.com/in/nkosturin",
+    "https://t.me/jilizart",
+    "https://www.codewars.com/users/JiLiZART",
+  ],
+};
+const website = {
+  "@type": "WebSite",
+  "@id": site + "/#website",
+  url: site,
+  name: t("site.name"),
+  inLanguage: LANG,
+  publisher: { "@id": PERSON_ID },
+};
+const page = path === "/"
+  ? { "@type": "ProfilePage", "@id": canonical, url: canonical, name: title, inLanguage: LANG, mainEntity: { "@id": PERSON_ID } }
+  : jsonLd;
+const ld = { "@context": "https://schema.org", "@graph": [website, person, ...(page ? [page] : [])] };
 ---
 
 <!doctype html>
 <html lang={LANG} class="font-sans font-['Inter']">
   <head>
-    <link rel="alternate" hreflang="ru" href="https://artkost.ru" />
-    <link rel="alternate" hreflang="en" href="https://artkost.dev" />
+    <link rel="alternate" hreflang="ru" href={SITES.ru + path} />
+    <link rel="alternate" hreflang="en" href={SITES.en + path} />
+    <link rel="alternate" hreflang="x-default" href={SITES.en + path} />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
@@ -77,21 +91,24 @@ const personLd = LANG === "ru"
     <link rel="manifest" href="/site.webmanifest">
 
     <!-- Opengraph Meta Tags -->
-    <meta property="og:url" content={canonical + "/"} />
-    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={jsonLd ? "article" : "website"} />
+    <meta property="og:site_name" content={t("site.name")} />
     <meta property="og:locale" content={ogLocale} />
-    <meta property="og:title" content={t("meta.ogTitle")} />
-    <meta property="og:description" content={t("meta.ogDescription")} />
-    <meta property="og:image" content="android-chrome-192x192.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter Meta Tags -->
     <meta property="twitter:domain" content={twitterDomain} />
-    <meta property="twitter:url" content={canonical + "/"} />
+    <meta property="twitter:url" content={canonical} />
     <meta name="twitter:site" content="@jilizart" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={t("meta.twitterTitle")} />
-    <meta name="twitter:description" content={t("meta.twitterDescription")} />
-    <meta name="twitter:image" content="android-chrome-192x192.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={t("meta.twitterImageAlt")} />
 
     <meta name="ahrefs-site-verification" content="02bbece82fd93f7352123d0b2fdca15b55b6cdf90e672bb28d5456458fafcf37">
@@ -125,6 +142,10 @@ const personLd = LANG === "ru"
       })();
     </script>
 
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <slot name="head" />
+
     <ClientRouter />
   </head>
   <body>
@@ -135,5 +156,4 @@ const personLd = LANG === "ru"
     <SiteFooter />
   </body>
   <Posthog />
-  <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
 </html>

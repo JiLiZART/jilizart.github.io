@@ -17,6 +17,8 @@ const posts = all
   }));
 ---
 <BaseLayout title={t("blog.metaTitle")} description={t("blog.metaDescription")}>
+  <!-- Blog is hidden for now: unlinked, out of the sitemap, and not indexed. -->
+  <meta slot="head" name="robots" content="noindex" />
   <section id="posts-index" class="section-spaced posts-index">
     <a href="/" class="post-back">{t("blog.back")}</a>
     <div class="eyebrow" style="margin-top: 24px;">{t("blog.eyebrow")}</div>

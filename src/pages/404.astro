@@ -1,0 +1,13 @@
+---
+// Without a 404.html Cloudflare Pages answers every unknown URL with the home page and a 200.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { t } from "@/helpers/t";
+---
+<BaseLayout title={t("notFound.metaTitle")}>
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="section-spaced">
+    <h1 class="h1" style="margin: 8px 0 12px;">{t("notFound.title")}</h1>
+    <p class="body-l" style="margin: 0 0 24px; color: var(--ink-2);">{t("notFound.body")}</p>
+    <a href="/" class="post-back">{t("notFound.back")}</a>
+  </section>
+</BaseLayout>

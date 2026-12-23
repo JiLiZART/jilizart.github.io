@@ -8,7 +8,7 @@ import { t } from "@/helpers/t";
   <div class="bento" id="bento">
     <div class="tile tile-dev c-8 r-2">
       <div class="eyebrow">{t("overview.eyebrow")}</div>
-      <h2 class="h1" style="margin: 10px 0 18px; text-wrap: balance;">{t("overview.role")}</h2>
+      <h1 class="h1" style="margin: 10px 0 18px; text-wrap: balance;">{t("overview.role")}</h1>
       <p class="body-l" style="margin: 0; max-width: 560px;">{t("overview.intro")}</p>
     </div>
 
@@ -58,7 +58,7 @@ import { t } from "@/helpers/t";
     <div class="tile c-4 r-1" style="background: linear-gradient(135deg, oklch(0.95 0.045 140), oklch(0.96 0.035 90)); align-items: center; justify-content: center; text-align: center;">
       <div>
         <div class="tile-super" style="font-size: 64px;">
-          11<span style="color: var(--ink-3); font-weight: 500; font-size: 30px; margin-left: 4px;">{t("overview.yearsUnit")}</span>
+          {new Date().getFullYear() - 2013}<span style="color: var(--ink-3); font-weight: 500; font-size: 30px; margin-left: 4px;">{t("overview.yearsUnit")}</span>
         </div>
         <div class="caption" style="margin-top: 4px;">{t("overview.yearsCaption")}</div>
       </div>
@@ -98,7 +98,13 @@ import { t } from "@/helpers/t";
       <TechChips group="infra" />
     </div>
 
-    <div class="tile c-12 r-1" style="background: var(--bg-panel); flex-direction: row; align-items: center; justify-content: space-between; gap: 24px;">
+    <div class="tile c-4 r-1" style="background: var(--bg-panel); justify-content: flex-start; gap: 10px;">
+      <div class="caption">{t("overview.aiLabel")}</div>
+      <TechChips group="ai" />
+      <div class="caption">{t("overview.aiDesc")}</div>
+    </div>
+
+    <div class="tile c-8 r-1" style="background: var(--bg-panel); flex-direction: row; align-items: center; justify-content: space-between; gap: 24px;">
       <div>
         <div class="caption">{t("overview.reachLabel")}</div>
         <div class="tile-title" style="margin-top: 6px;">@jilizart</div>

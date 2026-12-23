@@ -16,7 +16,20 @@ const { Content } = await render(post);
 const fmt = (d: Date) =>
   d.toLocaleDateString(LANG === "ru" ? "ru-RU" : "en-US", { year: "numeric", month: "long", day: "numeric" });
 ---
-<BaseLayout title={`${post.data.title} — ${t("site.name")}`} description={post.data.excerpt}>
+<BaseLayout
+  title={`${post.data.title} — ${t("site.name")}`}
+  description={post.data.excerpt}
+  jsonLd={{
+    "@type": "BlogPosting",
+    headline: post.data.title,
+    description: post.data.excerpt,
+    datePublished: post.data.date.toISOString(),
+    inLanguage: "en",
+    author: { "@id": "https://artkost.dev/#person" },
+  }}
+>
+  <!-- Blog is hidden for now: unlinked, out of the sitemap, and not indexed. -->
+  <meta slot="head" name="robots" content="noindex" />
   <div class="post-wrap">
     <a href="/blog" class="post-back">{t("post.back")}</a>
     <div class="post-meta">
