@@ -92,7 +92,7 @@ main a:focus-visible, .nav a:focus-visible, footer a:focus-visible {
   outline-offset: 4px;
 }
 main a { scroll-margin-block: 80px 16px; }
-#contact p a, .exp-card a, .craft p a, .craft h3 a span {
+#contact p a, .exp-card a, .craft p a, .craft-heading a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -312,14 +312,12 @@ section, #bbob { scroll-margin-top: 80px; }
   border-radius: var(--radius-l);
   border: 1px solid var(--line);
   overflow: hidden;
-  min-height: 220px;
-  display: flex; flex-direction: column; justify-content: flex-end;
+  display: flex; flex-direction: column;
   transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s;
 }
 .exp-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .exp-card-logo {
   align-self: flex-end;
-  margin-bottom: auto;
   flex-shrink: 0;
   height: 26px; width: auto;
   max-width: 140px;
@@ -336,11 +334,13 @@ section, #bbob { scroll-margin-top: 80px; }
   margin: 0 0 10px;
   color: var(--ink);
 }
+.exp-card-desc a { white-space: nowrap; }
 .exp-card-desc {
-  font-size: 14px; line-height: 1.5;
+  font-size: 16px; line-height: 1.55;
+  text-wrap: pretty;
   color: var(--ink-2);
-  margin: 0;
-  max-width: 42ch;
+  margin: 8px 0 0;
+  max-width: 60ch;
 }
 
 /* Dimmed gradients (more subtle than before) */
@@ -412,19 +412,18 @@ section, #bbob { scroll-margin-top: 80px; }
   border: 1px solid oklch(0.70 0.12 250 / 0.4);
 }
 .craft h3 { font-size: 28px; letter-spacing: -0.022em; font-weight: 660; margin: 0; }
-.craft h3 a {
+.craft-heading {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  min-height: 44px;
-  color: var(--ink);
+  gap: 0 16px;
 }
-.craft h3 a span {
-  color: var(--link);
+.craft-heading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 15px;
   font-weight: 550;
-  letter-spacing: normal;
 }
 @media (max-width: 960px) {
   .craft, .exp-card { padding: 20px; }
@@ -432,8 +431,7 @@ section, #bbob { scroll-margin-top: 80px; }
 @media (min-width: 561px) and (max-width: 880px) {
   .exp-medialooks { grid-column: span 2; min-height: auto; }
 }
-.craft h3 a:hover { color: var(--link); }
-.craft p { color: var(--ink-2); margin: 0; font-size: 15px; line-height: 1.55; }
+.craft p { text-wrap: pretty; color: var(--ink-2); margin: 0; font-size: 15px; line-height: 1.55; }
 .craft p a { color: var(--link); }
 .craft .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
 .pill {
@@ -504,6 +502,9 @@ section, #bbob { scroll-margin-top: 80px; }
 }
 .footer-col h4 { font-size: 12px; color: var(--ink-3); margin: 0 0 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
 .footer-col a { display: block; padding: 4px 0; font-size: 14px; color: var(--ink-2); }
+@media (max-width: 720px), (pointer: coarse) {
+  .footer-col a { display: flex; align-items: center; min-height: 44px; }
+}
 .footer-col a:hover { color: var(--link); }
 .legal {
   padding: 32px 0;

@@ -36,9 +36,13 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
     const sections = links.map(link => document.querySelector(link.hash));
     if (!sections[0]) return;
 
+    const projects = document.getElementById("crafts");
     let previous = -1;
     function updateSection() {
-      const current = sections.findLastIndex(section => section && section.getBoundingClientRect().top <= 120);
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const current = atEnd || (projects && projects.getBoundingClientRect().bottom <= 120)
+        ? -1
+        : sections.findLastIndex(section => section && section.getBoundingClientRect().top <= 120);
       if (current === previous) return;
       previous = current;
       links.forEach((link, index) => {

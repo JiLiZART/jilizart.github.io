@@ -12,7 +12,6 @@
     "intro": "Делаю веб-продукты целиком: React, Next.js и TypeScript на фронте, Node на бэкенде, Rust там, где важна скорость. Руковожу фронтендом в Hodl Hodl и развиваю BBob в open source.",
     "stackLabel": "Стек",
     "stackPrimary": "Основной язык<br />с 2013 года",
-    "frameworksLabel": "Фреймворки",
     "openSourceLabel": "Open source",
     "bbobDesc": "⚡️Очень быстрый парсер BBCode на чистом JavaScript с поддержкой плагинов и без зависимостей. Разбирает BBCode в AST и преобразует его в HTML, React или Vue.",
     "bbobStory": "Как работает BBob",
