@@ -1,3 +1,12 @@
+/* Tailwind 4, unlayered so rules below win by source order as they did with Tailwind 3 */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/preflight.css";
+@import "tailwindcss/utilities.css";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --font-sans: Inter, sans-serif;
+}
+
 /* ───────────────── Base tokens ───────────────── */
 :root {
   --sf: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,

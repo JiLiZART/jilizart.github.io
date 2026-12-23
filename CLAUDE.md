@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Personal portfolio for Nikolay Kost (`@jilizart`) — static site built with **Astro 5** + **React 18 islands**, styled with **Tailwind** (class dark mode, Inter font). Served bilingually from two domains: `artkost.dev` (en) and `artkost.ru` (ru).
+Personal portfolio for Nikolay Kost (`@jilizart`) — static site built with **Astro 7** + **React 19 islands**, styled with **Tailwind 4** (class dark mode, Inter font). Served bilingually from two domains: `artkost.dev` (en) and `artkost.ru` (ru).
 
 ## Commands
 
@@ -31,7 +31,7 @@ npm run astro    # Astro CLI (e.g. npm run astro -- add <integration>)
 ### Page composition
 - Routes are files in `src/pages/` (Astro routing). Every page wraps content in `src/layouts/BaseLayout.astro`.
 - The home page (`src/pages/index.astro`) is assembled from section components in `src/components/sections/` (`Overview`, `Experience`, `Crafts`, plus `ContactBlock`). `BlogStrip` is currently commented out.
-- `BaseLayout.astro` owns the document shell: `<head>` SEO/OG/Twitter meta, dual (en+ru) JSON-LD person schema, `hreflang` links to the sibling domain, `ViewTransitions`, the `Navbar`/`SiteFooter`, and the PostHog snippet. Visual content goes through `<slot />` inside `<main class="wrap-wide">`.
+- `BaseLayout.astro` owns the document shell: `<head>` SEO/OG/Twitter meta, dual (en+ru) JSON-LD person schema, `hreflang` links to the sibling domain, `ClientRouter`, the `Navbar`/`SiteFooter`, and the PostHog snippet. Visual content goes through `<slot />` inside `<main class="wrap-wide">`.
 
 ### Islands (React in Astro)
 - `src/islands/*.tsx` are interactive React components. They are explicitly hydrated where used with `client:load` (tools/games) or `client:visible` (`CopyButton`). Astro renders everything else as static HTML — keep logic in `.astro` unless interactivity is required.
@@ -43,7 +43,7 @@ npm run astro    # Astro CLI (e.g. npm run astro -- add <integration>)
 - Tweak state (theme, `accentHue`) is persisted to `localStorage` under the key **`__tweaks`**. An inline `is:inline` script in `BaseLayout.astro` reads it and applies the `dark` class + accent variables **before first paint** (avoids FOUC). `TweaksPanel.tsx` is the UI that writes the same key. If you change the tweak shape, update **both** the pre-paint script and the panel.
 
 ### Content
-- Blog posts are an Astro **content collection** (`src/content/posts/*.md`), schema in `src/content/config.ts`: `title`, `excerpt`, `date`, `tag` (enum: Engineering | Open source | Process | Craft), `readTime`, optional `draft`. `/blog` lists them; `/blog/[...slug].astro` renders each.
+- Blog posts are an Astro **content collection** (`src/content/posts/*.md`), schema in `src/content.config.ts`: `title`, `excerpt`, `date`, `tag` (enum: Engineering | Open source | Process | Craft), `readTime`, optional `draft`. `/blog` lists them; `/blog/[...slug].astro` renders each.
 
 ### Data & helpers
 - `src/data/socials.ts` — `SOCIALS`, `CRYPTO_ADDRESSES`, and inline brand SVG path strings (`SOCIAL_PATHS`). `src/data/tech.ts` — tech stack chips. Edit these rather than hardcoding links/icons in components.

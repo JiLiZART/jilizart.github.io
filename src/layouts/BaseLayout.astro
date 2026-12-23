@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { ViewTransitions } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 import Posthog from "../components/Posthog.astro";
 import { t, LANG } from "@/helpers/t";
 
@@ -125,7 +125,7 @@ const personLd = LANG === "ru"
       })();
     </script>
 
-    <ViewTransitions />
+    <ClientRouter />
   </head>
   <body>
     <Navbar />
