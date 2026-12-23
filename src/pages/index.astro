@@ -1,4 +1,5 @@
 ---
+import { t } from "@/helpers/t";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Overview from "../components/sections/Overview.astro";
 import Experience from "../components/sections/Experience.astro";
@@ -6,7 +7,7 @@ import Crafts from "../components/sections/Crafts.astro";
 // import BlogStrip from "../components/sections/BlogStrip.astro";
 import ContactBlock from "../components/ContactBlock.astro";
 ---
-<BaseLayout title="Nikolay Kost — JavaScript Developer">
+<BaseLayout title={t("meta.homeTitle")}>
   <Overview />
   <Experience />
   <Crafts />

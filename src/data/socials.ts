@@ -29,7 +29,6 @@ export const SOCIALS: Social[] = [
 export interface CryptoAddress {
   name: string;
   ticker: string;
-  network: string;
   address: string;
   cls: "btc" | "eth" | "ton" | "usdt";
   badge: string;
@@ -39,7 +38,6 @@ export const CRYPTO_ADDRESSES: CryptoAddress[] = [
     {
         name: "Bitcoin",
         ticker: "BTC",
-        network: "Bitcoin · Native SegWit",
         address: "bc1qr22aa64ymzg05c4zcx8slz04p83swnaj3epns0",
         cls: "btc",
         badge: "₿"
@@ -47,7 +45,6 @@ export const CRYPTO_ADDRESSES: CryptoAddress[] = [
     {
         name: "Ethereum",
         ticker: "ETH",
-        network: "Ethereum · ERC‑20 compatible",
         address: "0xf586601C98418f49e539741C8D9d69cd6153ce96",
         cls: "eth",
         badge: "Ξ"
@@ -55,7 +52,6 @@ export const CRYPTO_ADDRESSES: CryptoAddress[] = [
     {
         name: "Toncoin",
         ticker: "TON",
-        network: "The Open Network",
         address: "UQBxdTv-I6Phd472-S019tzh8To7XjN8bbGeHkBYLeRT4uJm",
         cls: "ton",
         badge: "💎"
@@ -63,7 +59,6 @@ export const CRYPTO_ADDRESSES: CryptoAddress[] = [
     {
         name: "Tether",
         ticker: "USDT",
-        network: "Tron · TRC‑20",
         address: "TCocpaWRcgFH3vtL6J8JFoG2m3Mc6Z1BoF",
         cls: "usdt",
         badge: "₮"

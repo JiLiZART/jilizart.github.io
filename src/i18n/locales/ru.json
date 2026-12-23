@@ -1,121 +1,147 @@
 {
   "nav": {
-    "overview": "Overview",
-    "experience": "Experience",
-    "crafts": "Crafts",
-    "support": "Support",
-    "cta": "@email me ›"
+    "overview": "Обзор",
+    "experience": "Опыт",
+    "crafts": "Проекты",
+    "support": "Поддержать",
+    "cta": "@написать мне ›"
   },
   "overview": {
     "eyebrow": "Привет, я Николай 👋",
-    "role": "JavaScript Разработчик",
-    "intro": "I specialize in building exceptional web applications and creating efficient JavaScript solutions. Currently focusing on exciting new projects and open‑source contributions. ✨",
-    "stackLabel": "Stack",
-    "stackPrimary": "Primary language<br />since 2013",
-    "frameworksLabel": "Frameworks",
+    "role": "JavaScript-разработчик",
+    "intro": "Делаю веб-приложения, которыми приятно пользоваться, и пишу эффективный код на JavaScript. Сейчас занимаюсь новыми проектами и open source. ✨",
+    "stackLabel": "Стек",
+    "stackPrimary": "Основной язык<br />с 2013 года",
+    "frameworksLabel": "Фреймворки",
     "openSourceLabel": "Open source",
-    "bbobDesc": "Blazing‑fast BBCode parser. Transforms to AST, then to HTML, React, or Vue.",
-    "yearsUnit": "years",
-    "yearsCaption": "building for the web",
-    "codewarsDesc": "Algorithmic puzzles & katas.",
-    "specialityLabel": "Speciality",
-    "specialityValue": "Frontend infrastructure",
-    "langLabel": "Languages & Frameworks",
-    "buildLabel": "Styling, Testing & Build",
-    "infraLabel": "Infrastructure & DevOps",
-    "reachLabel": "Reach out"
+    "bbobDesc": "Очень быстрый парсер BBCode. Превращает текст в AST, а затем в HTML, React или Vue.",
+    "yearsUnit": "лет",
+    "yearsCaption": "в веб-разработке",
+    "codewarsDesc": "Алгоритмические задачи и каты.",
+    "specialityLabel": "Специализация",
+    "specialityValue": "Фронтенд-инфраструктура",
+    "langLabel": "Языки и фреймворки",
+    "buildLabel": "Стили, тесты и сборка",
+    "infraLabel": "Инфраструктура и DevOps",
+    "reachLabel": "Связаться"
   },
   "experience": {
-    "eyebrow": "Experience",
-    "title": "Places I've helped build.",
-    "hodl": "Reimagined frontend infrastructure on top of Next.js — faster builds, cleaner data layer, a design system that scales with the team.",
-    "cube": "Helped built the UI Kit that backs Cube's SaaS, created JSON to SQL tokenizer and visualizer.",
-    "muse": "Improved Musescore & Ultimate Guitar — tablature rendering & BBCode pipelines from seconds to 15 ms.",
-    "skyeng": "Helped to built learner‑facing product surfaces for CIS largest online English school..",
-    "medialooks": "Designed single‑page applications for streaming and media‑production tooling."
+    "eyebrow": "Опыт",
+    "title": "Где я работал.",
+    "hodl": "Перестроил фронтенд-инфраструктуру на Next.js: сборка быстрее, слой данных чище, дизайн-система растёт вместе с командой.",
+    "cube": "Участвовал в создании UI Kit, на котором построен SaaS Cube, написал токенизатор и визуализатор JSON в SQL.",
+    "muse": "Улучшал Musescore и Ultimate Guitar: рендеринг табулатур и обработка BBCode ускорились с нескольких секунд до 15 мс.",
+    "skyeng": "Участвовал в разработке ученических интерфейсов крупнейшей в СНГ онлайн-школы английского.",
+    "medialooks": "Проектировал одностраничные приложения для стриминга и медиапроизводства."
   },
   "crafts": {
     "eyebrow": "Open source",
-    "title": "A few things I've made.",
-    "bbobTag": "📦 Library",
+    "title": "Кое-что из сделанного.",
+    "bbobTag": "📦 Библиотека",
     "bbobTitle": "<a href=\"https://github.com/jilizart/bbob\">BBob</a>",
-    "bbobP1": "A JavaScript library for parsing BBCode. Converts <span class=\"mono\" style=\"color: var(--ink);\">bbcode → AST → React</span>. Renders tablature at <a href=\"https://ultimate-guitar.com\">ultimate‑guitar.com</a> with cord tooltips and two‑column printing that keeps chords and verses aligned.",
-    "bbobP2": "Later adopted by <a href=\"https://musescore.com\">musescore.com</a> for comments &amp; posts after the PHP pipeline OOM'd at ~1&nbsp;GB. Moving rendering to the client took page‑wide BBCode from seconds to <b>15&nbsp;ms</b>.",
+    "bbobP1": "JavaScript-библиотека для разбора BBCode. Преобразует <span class=\"mono\" style=\"color: var(--ink);\">bbcode → AST → React</span>. Рендерит табулатуры на <a href=\"https://ultimate-guitar.com\">ultimate‑guitar.com</a>: подсказки с аккордами и печать в две колонки, при которой аккорды и куплеты не разъезжаются.",
+    "bbobP2": "Позже её взяли на <a href=\"https://musescore.com\">musescore.com</a> для комментариев и постов, когда PHP-обработчик упёрся в ~1&nbsp;ГБ памяти. Перенос рендеринга на клиент сократил обработку BBCode на странице с нескольких секунд до <b>15&nbsp;мс</b>.",
     "bnetTag": "🎮 R&D",
-    "bnetTitle": "<a href=\"https://github.com/w3gh/ghost.js\">Battle.net · reversed</a>",
-    "bnetP1": "As part of R&amp;D, I reverse‑engineered (via Wireshark) and implemented the Battle.net protocol for Warcraft&nbsp;3 in Node.js. Some native C libraries are wired in via <a href=\"https://github.com/node-ffi/node-ffi\">node‑ffi</a>.",
-    "bnetP2": "A study in binary protocols, packet framing, and keeping a long‑running Node process honest."
+    "bnetTitle": "<a href=\"https://github.com/w3gh/ghost.js\">Battle.net · реверс</a>",
+    "bnetP1": "В рамках R&amp;D разобрал (через Wireshark) и реализовал на Node.js протокол Battle.net для Warcraft&nbsp;3. Часть нативных C-библиотек подключена через <a href=\"https://github.com/node-ffi/node-ffi\">node‑ffi</a>.",
+    "bnetP2": "Практика в бинарных протоколах, разборе пакетов и в том, как держать в порядке долгоживущий Node-процесс."
   },
   "contact": {
-    "eyebrow": "Get in touch",
-    "title": "Let's make something worth using.",
-    "body": "I'm taking on new frontend and infrastructure work. The fastest way to reach me is email or Telegram — I usually reply within a day.",
-    "cv": "Download CV"
+    "eyebrow": "Связаться",
+    "title": "Давайте сделаем что-то стоящее.",
+    "body": "Беру новые задачи по фронтенду и инфраструктуре. Быстрее всего написать на почту или в Telegram — обычно отвечаю в течение дня.",
+    "cv": "Скачать резюме"
   },
   "footer": {
-    "tagline": "JavaScript developer, based remote. Building for the web since 2013.",
-    "directLabel": "Direct",
-    "codeLabel": "Code",
-    "elsewhereLabel": "Elsewhere",
-    "email": "Email",
-    "support": "Support my work",
-    "rights": "© {{year}} Nikolay Kost. All rights reserved.",
-    "crafted": "Designed with care in HTML & CSS."
+    "tagline": "JavaScript-разработчик, работаю удалённо. Делаю для веба с 2013 года.",
+    "directLabel": "Напрямую",
+    "codeLabel": "Код",
+    "elsewhereLabel": "Ещё",
+    "email": "Почта",
+    "support": "Поддержать мою работу",
+    "rights": "© {{year}} Николай Костюрин. Все права защищены.",
+    "crafted": "Сделано с заботой на HTML и CSS."
   },
   "support": {
-    "metaTitle": "Support my work — Nikolay Kost",
-    "metaDescription": "If something I've made was useful, you can chip in. Crypto addresses for BTC, ETH, TON, USDT.",
-    "back": "← Back to home",
-    "eyebrow": "Support my work",
-    "title": "If something I've made was useful, you can chip in.",
-    "lede": "Most of what I build is open source. If BBob saved your team an afternoon, or a post helped you debug at 2 AM, a small tip keeps the lights on for the next thing.",
-    "noteStrong": "One ask:",
-    "note": " double‑check the network before sending. USDT on TRC‑20 is not the same as USDT on ERC‑20 — sending to the wrong chain loses the funds. If you're unsure, ping me on <a href=\"https://t.me/jilizart\">Telegram</a> first.",
-    "thanks": "Thank you. Genuinely. — Nikolay"
+    "metaTitle": "Поддержать мою работу — Николай Костюрин",
+    "metaDescription": "Если что-то из сделанного мной вам пригодилось, можно поддержать. Криптоадреса для BTC, ETH, TON, USDT.",
+    "back": "← На главную",
+    "eyebrow": "Поддержать мою работу",
+    "title": "Если что-то из сделанного мной вам пригодилось, можно поддержать.",
+    "lede": "Почти всё, что я делаю, — open source. Если BBob сэкономил вашей команде полдня или статья помогла с отладкой в два часа ночи, небольшой донат поможет сделать следующее.",
+    "noteStrong": "Одна просьба:",
+    "note": " перепроверьте сеть перед отправкой. USDT в TRC‑20 и USDT в ERC‑20 — разные вещи: перевод не в ту сеть означает потерю средств. Если сомневаетесь, сначала напишите мне в <a href=\"https://t.me/jilizart\">Telegram</a>.",
+    "thanks": "Спасибо. Правда. — Николай",
+    "network": {
+      "BTC": "Bitcoin · Native SegWit",
+      "ETH": "Ethereum · совместимо с ERC‑20",
+      "TON": "The Open Network",
+      "USDT": "Tron · TRC‑20"
+    }
   },
   "blog": {
-    "metaTitle": "Writing — Nikolay Kost",
-    "metaDescription": "Long-form essays on frontend infrastructure, open source, and shipping software that holds up.",
-    "back": "← Back to home",
-    "eyebrow": "Writing",
-    "title": "Notes from the build.",
-    "lede": "Long-form essays on frontend infrastructure, open source, and the process of shipping software that holds up. Updated when I have something worth saying."
+    "metaTitle": "Статьи — Николай Костюрин",
+    "metaDescription": "Большие тексты о фронтенд-инфраструктуре, open source и о том, как выпускать надёжный софт.",
+    "back": "← На главную",
+    "eyebrow": "Статьи",
+    "title": "Заметки из разработки.",
+    "lede": "Большие тексты о фронтенд-инфраструктуре, open source и о том, как выпускать софт, который не разваливается. Пишу, когда есть что сказать.",
+    "all": "Все",
+    "searchPlaceholder": "Поиск по статьям…",
+    "empty": "Под этот фильтр ничего не подходит."
   },
   "post": {
-    "back": "← All posts",
-    "authorBio": "JavaScript Developer · Building for the web since 2013"
+    "back": "← Все статьи",
+    "authorBio": "JavaScript-разработчик · Делаю для веба с 2013 года"
   },
   "donate": {
-    "metaTitle": "Donate - Nikolay Kost",
-    "title": "Support My Work 🙏",
-    "intro": "If you find my work valuable and would like to support my open-source contributions, you can donate using cryptocurrency. Your support helps me dedicate more time to creating useful content and tools.",
-    "copy": "Copy"
+    "metaTitle": "Донат — Николай Костюрин",
+    "title": "Поддержать мою работу 🙏",
+    "intro": "Если моя работа вам полезна и вы хотите поддержать мой вклад в open source, можно отправить донат в криптовалюте. Это помогает мне уделять больше времени полезным материалам и инструментам.",
+    "copy": "Скопировать",
+    "copied": "Скопировано!"
   },
   "tools": {
-    "colorTitle": "Color Converter",
-    "base64Title": "Base64 Image Converter",
-    "base64Transparent": "Transparent",
-    "base64Black": "Black",
-    "base64White": "White",
-    "base64Copy": "Copy to Clipboard",
-    "base64Copied": "Copied!",
-    "base64ImgToB64": "Image to Base64",
-    "base64B64ToImg": "Base64 to Image",
-    "base64Drop": "Drop image here or click to upload",
-    "base64Supports": "Supports PNG, JPG, WEBP",
-    "base64Output": "Base64 Output",
-    "base64CssBg": "CSS Background",
-    "base64Paste": "Paste Base64 Code",
-    "base64Download": "Download Image",
-    "tanksTitle": "Nikolay Kost — JavaScript Developer"
+    "colorTitle": "Конвертер цветов",
+    "base64Title": "Конвертер изображений в Base64",
+    "base64Transparent": "Прозрачный",
+    "base64Black": "Чёрный",
+    "base64White": "Белый",
+    "base64Copy": "Скопировать в буфер",
+    "base64Copied": "Скопировано!",
+    "base64ImgToB64": "Изображение в Base64",
+    "base64B64ToImg": "Base64 в изображение",
+    "base64Drop": "Перетащите изображение сюда или нажмите, чтобы загрузить",
+    "base64Supports": "Поддерживаются PNG, JPG, WEBP",
+    "base64Output": "Результат в Base64",
+    "base64CssBg": "CSS-фон",
+    "base64Paste": "Вставьте код Base64",
+    "base64Download": "Скачать изображение",
+    "base64PastePlaceholder": "Вставьте сюда изображение в кодировке Base64...",
+    "colorPlaceholder": "Например: #A4CCD7, rgb(164, 204, 215), hsl(195, 37%, 74%), cmyk(24%, 5%, 0%, 16%) или oklch(82% 0.04 216)"
   },
   "meta": {
-    "defaultDescription": "Николай Костюрин — JavaScript разработчик. Делаю для веба с 2013 года.",
-    "homeTitle": "Николай Костюрин — JavaScript Разработчик",
-    "ogTitle": "Николай Костюрин — JavaScript Разработчик",
-    "ogDescription": "Николай Костюрин — разработчик JavaScript, специализирующийся на веб-приложениях и эффективных решениях JavaScript",
-    "twitterTitle": "Николай Костюрин — JavaScript Разработчик",
-    "twitterDescription": "Я специализируюсь на создании исключительных веб-приложений и создании эффективных решений JavaScript. В настоящее время сосредоточен на новых интересных проектах и вкладах в open-source. ✨",
-    "twitterImageAlt": "Николай Костюрин — JavaScript Разработчик"
+    "defaultDescription": "Николай Костюрин — JavaScript-разработчик. Делаю для веба с 2013 года.",
+    "homeTitle": "Николай Костюрин — JavaScript-разработчик",
+    "ogTitle": "Николай Костюрин — JavaScript-разработчик",
+    "ogDescription": "Николай Костюрин — JavaScript-разработчик: веб-приложения и эффективные решения на JavaScript",
+    "twitterTitle": "Николай Костюрин — JavaScript-разработчик",
+    "twitterDescription": "Делаю веб-приложения, которыми приятно пользоваться, и пишу эффективный код на JavaScript. Сейчас занимаюсь новыми проектами и open source. ✨",
+    "twitterImageAlt": "Николай Костюрин — JavaScript-разработчик"
+  },
+  "site": {
+    "name": "Николай Костюрин"
+  },
+  "common": {
+    "copy": "Скопировать",
+    "copied": "✓ Скопировано"
+  },
+  "skills": {
+    "pragmatic": "Прагматичный код",
+    "tech": "Выбор стека",
+    "performance": "Оптимизация",
+    "mentorship": "Менторство",
+    "architecture": "Архитектура",
+    "hiring": "Найм"
   }
 }

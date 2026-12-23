@@ -34,8 +34,8 @@ Cloudflare Pages builds `main` and serves both domains from one project: English
 - `BaseLayout.astro` owns the document shell: `<head>` SEO/OG/Twitter meta, dual (en+ru) JSON-LD person schema, `hreflang` links to the sibling domain, `ClientRouter`, the `Navbar`/`SiteFooter`, and the PostHog snippet. Visual content goes through `<slot />` inside `<main class="wrap-wide">`.
 
 ### Islands (React in Astro)
-- `src/islands/*.tsx` are interactive React components. They are explicitly hydrated where used with `client:load` (tools/games) or `client:visible` (`CopyButton`). Astro renders everything else as static HTML — keep logic in `.astro` unless interactivity is required.
-- **Active islands:** `ColorConverter` (`/color`), `Base64Converter` (`/base64`), `TankGame` (`/tanks`), `PostsSearch` (`/blog`), `CopyButton` (`/support`).
+- `src/islands/*.tsx` are interactive React components. They are explicitly hydrated where used with `client:load` (tools) or `client:visible` (`CopyButton`). Astro renders everything else as static HTML — keep logic in `.astro` unless interactivity is required.
+- **Active islands:** `ColorConverter` (`/color`), `Base64Converter` (`/base64`), `PostsSearch` (`/blog`), `CopyButton` (`/support`).
 - **Dormant islands:** `TweaksPanel`, `ClickSpark`, `Cursor`, `Cursors` are implemented but not mounted anywhere. `Cursors` is a Pusher-backed multiplayer-cursor demo. Don't assume they run in the live site.
 
 ### Theming
@@ -47,11 +47,10 @@ Cloudflare Pages builds `main` and serves both domains from one project: English
 
 ### Data & helpers
 - `src/data/socials.ts` — `SOCIALS`, `CRYPTO_ADDRESSES`, and inline brand SVG path strings (`SOCIAL_PATHS`). `src/data/tech.ts` — tech stack chips. Edit these rather than hardcoding links/icons in components.
-- `src/games/` — `TankGame.tsx` split into `render.ts` / `util.ts` / `types.ts`.
 - Path alias: **`@/*` → `src/*`** (tsconfig).
 
-### i18n (important caveat)
-- `astro-i18next` and `public/locales/{en,ru}/translation.json` exist, but `src/helpers/t.ts` is a **no-op stub** — `t(key)` returns the key verbatim and `Trans` returns children unchanged. Translation is **not** wired through the helper. Bilingual behavior today is achieved via the two domains + duplicated en/ru meta in `BaseLayout`, not runtime string lookup. Don't trust `t()` to localize.
+### i18n
+- Build-time. `t(key, vars)` from `src/helpers/t.ts` reads `src/i18n/locales/{en,ru}.json` for the language picked by `SITE_LANG`; missing keys fall back to English. All UI strings go through `t()`; `scripts/i18n-check.mjs` fails the build if the two key sets differ. Blog posts are English only.
 
 ### Third-party services
 Declared env vars (`src/env.d.ts`, all `PUBLIC_`): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`. `@supabase/supabase-js`, `pusher-js`, and `posthog-js` are dependencies; PostHog loads via `src/components/Posthog.astro`.

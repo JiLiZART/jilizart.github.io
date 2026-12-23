@@ -246,7 +246,7 @@ const Base64Converter: React.FC = () => {
               onChange={(e) => handleBase64Input(e.target.value)}
               rows={6}
               className="w-full p-3 rounded-lg bg-gray-100 dark:bg-gray-900 text-sm font-mono"
-              placeholder="Paste your base64 encoded image data here..."
+              placeholder={t("tools.base64PastePlaceholder")}
             />
           </div>
           {previewVisible && (

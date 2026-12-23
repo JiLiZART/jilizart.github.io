@@ -24,3 +24,15 @@ pnpm-debug.log*
 .idea/
 localhost.pem
 localhost-key.pem
+
+# agent tool folders
+.agents/
+.claude/
+.codex/
+.cursor/
+.devin/
+.gemini/
+.kiro/
+.opencode/
+.pi/
+.vibe/

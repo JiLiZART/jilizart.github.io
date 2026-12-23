@@ -16,7 +16,7 @@ const { Content } = await render(post);
 const fmt = (d: Date) =>
   d.toLocaleDateString(LANG === "ru" ? "ru-RU" : "en-US", { year: "numeric", month: "long", day: "numeric" });
 ---
-<BaseLayout title={`${post.data.title} — Nikolay Kost`} description={post.data.excerpt}>
+<BaseLayout title={`${post.data.title} — ${t("site.name")}`} description={post.data.excerpt}>
   <div class="post-wrap">
     <a href="/blog" class="post-back">{t("post.back")}</a>
     <div class="post-meta">
@@ -28,9 +28,9 @@ const fmt = (d: Date) =>
     <h1 class="post-title">{post.data.title}</h1>
     <p class="post-lede">{post.data.excerpt}</p>
     <div class="post-author">
-      <img src="/profile.jpeg" alt="Nikolay Kost" class="post-author-img" />
+      <img src="/profile.jpeg" alt={t("site.name")} class="post-author-img" />
       <div>
-        <div class="post-author-name">Nikolay Kost</div>
+        <div class="post-author-name">{t("site.name")}</div>
         <div class="post-author-bio">{t("post.authorBio")}</div>
       </div>
     </div>

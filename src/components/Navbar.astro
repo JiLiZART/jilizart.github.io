@@ -7,9 +7,9 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
   <div class="nav-inner">
     <div class="nav-brand-wrapper">
       <div class="logo">
-        <img loading="eager" src="/profile.jpeg" alt="Nikolay Kost" class="logo-img" />
+        <img loading="eager" src="/profile.jpeg" alt={t("site.name")} class="logo-img" />
       </div>
-      <a href="/" class="nav-brand">Nikolay Kost</a>
+      <a href="/" class="nav-brand">{t("site.name")}</a>
     </div>
     <ul>
       <li><a href="/#overview" class:list={[{ active: isActive("/") && path === "/" }]}>{t("nav.overview")}</a></li>
