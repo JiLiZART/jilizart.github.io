@@ -1,6 +1,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { FiCopy, FiCheck } from "react-icons/fi";
 import Color from "colorjs.io";
+import { t } from "../helpers/t";
 
 const copyToClipboard = async (value: string) => {
     await navigator.clipboard.writeText(value);
@@ -190,7 +191,7 @@ const ColorConverter: React.FC = () => {
     };
   }, [color]);
 
-  const placeholder = "Try #A4CCD7, rgb(164, 204, 215), hsl(195, 37%, 74%), cmyk(24%, 5%, 0%, 16%), or oklch(82% 0.04 216)"
+  const placeholder = t("tools.colorPlaceholder")
 
   return (
       <div className="max-w-xs mx-auto space-y-8">

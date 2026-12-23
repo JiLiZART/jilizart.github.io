@@ -39,11 +39,5 @@ export const TECH: TechItem[] = [
   { name: "GNU/Linux",  slug: "linux",      bg: "#000000", fg: "#fff", group: "infra" },
 ];
 
-export const KEY_SKILLS = [
-  "Pragmatic code",
-  "Tech selection",
-  "Performance",
-  "Mentorship",
-  "Architecture",
-  "Hiring",
-];
+// Keys under "skills" in src/i18n/locales.
+export const KEY_SKILLS = ["pragmatic", "tech", "performance", "mentorship", "architecture", "hiring"];

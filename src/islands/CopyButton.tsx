@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { t } from "../helpers/t";
 
 interface Props {
   value: string;
@@ -14,7 +15,7 @@ export default function CopyButton({ value }: Props) {
   };
   return (
     <button className={"support-copy" + (copied ? " copied" : "")} onClick={onCopy}>
-      {copied ? "✓ Copied" : "Copy"}
+      {copied ? t("common.copied") : t("common.copy")}
     </button>
   );
 }

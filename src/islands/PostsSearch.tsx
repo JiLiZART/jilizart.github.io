@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { t, LANG } from "../helpers/t";
 
 export interface PostMeta {
   slug: string;
@@ -34,7 +35,7 @@ export default function PostsSearch({ posts }: Props) {
   );
 
   const fmtMonthDay = (iso: string) =>
-    new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    new Date(iso).toLocaleDateString(LANG === "ru" ? "ru-RU" : "en-US", { month: "short", day: "numeric" });
   const yearOf = (iso: string) => new Date(iso).getFullYear().toString();
 
   const byYear = filtered.reduce<Record<string, PostMeta[]>>((acc, p) => {
@@ -48,15 +49,15 @@ export default function PostsSearch({ posts }: Props) {
     <>
       <div className="posts-toolbar">
         <div className="posts-tags">
-          {tags.map((t) => (
+          {tags.map((tag) => (
             <button
-              key={t}
-              className={"posts-tag" + (activeTag === t ? " active" : "")}
-              onClick={() => setActiveTag(t)}
+              key={tag}
+              className={"posts-tag" + (activeTag === tag ? " active" : "")}
+              onClick={() => setActiveTag(tag)}
             >
-              {t}
+              {tag === "All" ? t("blog.all") : tag}
               <span className="posts-tag-count">
-                {t === "All" ? posts.length : posts.filter((p) => p.tag === t).length}
+                {tag === "All" ? posts.length : posts.filter((p) => p.tag === tag).length}
               </span>
             </button>
           ))}
@@ -64,13 +65,13 @@ export default function PostsSearch({ posts }: Props) {
         <input
           type="search"
           className="posts-search"
-          placeholder="Search posts…"
+          placeholder={t("blog.searchPlaceholder")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
       </div>
 
-      {years.length === 0 && <div className="posts-empty">No posts match that filter.</div>}
+      {years.length === 0 && <div className="posts-empty">{t("blog.empty")}</div>}
 
       {years.map((year) => (
         <div key={year} className="posts-year-block">

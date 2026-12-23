@@ -13,7 +13,7 @@ import { t } from "@/helpers/t";
     </div>
 
     <div class="tile c-4 r-2" style="padding: 0; border: none;">
-      <img src="/profile.jpeg" alt="Nikolay Kost" class="avatar" />
+      <img src="/profile.jpeg" alt={t("site.name")} class="avatar" />
     </div>
 
     <div class="tile c-4 r-1" style="background: #F7DF1E; color: #000; border-color: transparent; flex-direction: row; align-items: center; justify-content: flex-start; gap: 20px;">
@@ -78,7 +78,7 @@ import { t } from "@/helpers/t";
       <div class="tile-title" style="margin-top: 4px;">{t("overview.specialityValue")}</div>
       <div class="key-skills-row" style="margin-top: 6px; gap: 5px;">
         {KEY_SKILLS.map((k) => (
-          <span class="key-skill-pill" style="background: rgba(0,0,0,.04); color: var(--ink-2); border: 1px solid var(--line);">{k}</span>
+          <span class="key-skill-pill" style="background: rgba(0,0,0,.04); color: var(--ink-2); border: 1px solid var(--line);">{t(`skills.${k}`)}</span>
         ))}
       </div>
     </div>

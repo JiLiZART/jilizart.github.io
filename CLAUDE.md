@@ -50,8 +50,8 @@ Cloudflare Pages builds `main` and serves both domains from one project: English
 - `src/games/` — `TankGame.tsx` split into `render.ts` / `util.ts` / `types.ts`.
 - Path alias: **`@/*` → `src/*`** (tsconfig).
 
-### i18n (important caveat)
-- `astro-i18next` and `public/locales/{en,ru}/translation.json` exist, but `src/helpers/t.ts` is a **no-op stub** — `t(key)` returns the key verbatim and `Trans` returns children unchanged. Translation is **not** wired through the helper. Bilingual behavior today is achieved via the two domains + duplicated en/ru meta in `BaseLayout`, not runtime string lookup. Don't trust `t()` to localize.
+### i18n
+- Build-time. `t(key, vars)` from `src/helpers/t.ts` reads `src/i18n/locales/{en,ru}.json` for the language picked by `SITE_LANG`; missing keys fall back to English. All UI strings go through `t()`; `scripts/i18n-check.mjs` fails the build if the two key sets differ. Blog posts are English only.
 
 ### Third-party services
 Declared env vars (`src/env.d.ts`, all `PUBLIC_`): `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`. `@supabase/supabase-js`, `pusher-js`, and `posthog-js` are dependencies; PostHog loads via `src/components/Posthog.astro`.

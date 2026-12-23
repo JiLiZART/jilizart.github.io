@@ -29,9 +29,9 @@ const copyToClipboard = `
   function copyAddress(address) {
     navigator.clipboard.writeText(address);
     const button = document.querySelector(\`[data-address="\${address}"]\`);
-    button.textContent = 'Copied!';
+    button.textContent = ${JSON.stringify(t("donate.copied"))};
     setTimeout(() => {
-      button.textContent = 'Copy';
+      button.textContent = ${JSON.stringify(t("donate.copy"))};
     }, 2000);
   }
 `;

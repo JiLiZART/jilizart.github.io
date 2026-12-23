@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { t } from "../helpers/t";
 import type {Bullet, Enemy, Explosion, Powerup, Wall} from "./types.ts";
 import {checkCollision} from "./util.ts";
 import {renderBrick, renderBush, renderSteel, renderWater} from "./render.ts";
@@ -994,50 +995,50 @@ export default function TankGame() {
 
                 {!gameStarted && !gameOver && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-black bg-opacity-80 p-8">
-                        <h2 className="text-2xl font-bold text-white mb-4 font-mono">TANK BATTLE</h2>
+                        <h2 className="text-2xl font-bold text-white mb-4 font-mono">{t("tanks.title")}</h2>
                         <p className="text-white mb-6 font-mono text-center">
-                            Use W, A, S, D to move
+                            {t("tanks.move")}
                             <br />
-                            SPACE to shoot
+                            {t("tanks.shoot")}
                             <br />
-                            Collect powerups:
+                            {t("tanks.collect")}
                             <br />
-                            🛡️ Helmet - Temporary invincibility
-                            <br />⭐ Star - Speed & firepower boost
-                            <br />🎮 Tank - Extra life
+                            {t("tanks.helmet")}
+                            <br />{t("tanks.star")}
+                            <br />{t("tanks.tank")}
                             <br />
-                            Destroy enemy tanks and survive!
+                            {t("tanks.goal")}
                         </p>
                         <button
                             type="button"
                             onClick={() => setGameStarted(true)}
                             className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded font-mono"
                         >
-                            START GAME
+                            {t("tanks.start")}
                         </button>
                     </div>
                 )}
 
                 {gameOver && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-black bg-opacity-80 p-8">
-                        <h2 className="text-2xl font-bold text-red-500 mb-4 font-mono">GAME OVER</h2>
-                        <p className="text-white mb-2 font-mono">FINAL SCORE: {score}</p>
-                        <p className="text-white mb-6 font-mono">LEVEL REACHED: {level}</p>
+                        <h2 className="text-2xl font-bold text-red-500 mb-4 font-mono">{t("tanks.gameOver")}</h2>
+                        <p className="text-white mb-2 font-mono">{t("tanks.finalScore", { score })}</p>
+                        <p className="text-white mb-6 font-mono">{t("tanks.levelReached", { level })}</p>
                         <button
                             type="button"
                             onClick={resetGame}
                             className="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded font-mono"
                         >
-                            PLAY AGAIN
+                            {t("tanks.again")}
                         </button>
                     </div>
                 )}
             </div>
 
             <div className="mt-6 text-gray-400 text-sm font-mono text-center">
-                <p>Controls: W, A, S, D to move | SPACE to shoot</p>
-                <p className="mt-1">Destroy enemy tanks and collect powerups!</p>
-                <p className="mt-1">🛡️ Helmet - Invincibility | ⭐ Star - Speed boost | 🎮 Tank - Extra life</p>
+                <p>{t("tanks.hintControls")}</p>
+                <p className="mt-1">{t("tanks.hintGoal")}</p>
+                <p className="mt-1">{t("tanks.hintPowerups")}</p>
             </div>
         </article>
     )

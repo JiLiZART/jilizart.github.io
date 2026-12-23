@@ -71,7 +71,13 @@
     "lede": "Most of what I build is open source. If BBob saved your team an afternoon, or a post helped you debug at 2 AM, a small tip keeps the lights on for the next thing.",
     "noteStrong": "One ask:",
     "note": " double‑check the network before sending. USDT on TRC‑20 is not the same as USDT on ERC‑20 — sending to the wrong chain loses the funds. If you're unsure, ping me on <a href=\"https://t.me/jilizart\">Telegram</a> first.",
-    "thanks": "Thank you. Genuinely. — Nikolay"
+    "thanks": "Thank you. Genuinely. — Nikolay",
+    "network": {
+      "BTC": "Bitcoin · Native SegWit",
+      "ETH": "Ethereum · ERC‑20 compatible",
+      "TON": "The Open Network",
+      "USDT": "Tron · TRC‑20"
+    }
   },
   "blog": {
     "metaTitle": "Writing — Nikolay Kost",
@@ -79,7 +85,10 @@
     "back": "← Back to home",
     "eyebrow": "Writing",
     "title": "Notes from the build.",
-    "lede": "Long-form essays on frontend infrastructure, open source, and the process of shipping software that holds up. Updated when I have something worth saying."
+    "lede": "Long-form essays on frontend infrastructure, open source, and the process of shipping software that holds up. Updated when I have something worth saying.",
+    "all": "All",
+    "searchPlaceholder": "Search posts…",
+    "empty": "No posts match that filter."
   },
   "post": {
     "back": "← All posts",
@@ -89,7 +98,8 @@
     "metaTitle": "Donate - Nikolay Kost",
     "title": "Support My Work 🙏",
     "intro": "If you find my work valuable and would like to support my open-source contributions, you can donate using cryptocurrency. Your support helps me dedicate more time to creating useful content and tools.",
-    "copy": "Copy"
+    "copy": "Copy",
+    "copied": "Copied!"
   },
   "tools": {
     "colorTitle": "Color Converter",
@@ -107,7 +117,9 @@
     "base64CssBg": "CSS Background",
     "base64Paste": "Paste Base64 Code",
     "base64Download": "Download Image",
-    "tanksTitle": "Nikolay Kost — JavaScript Developer"
+    "tanksTitle": "Nikolay Kost — JavaScript Developer",
+    "base64PastePlaceholder": "Paste your base64 encoded image data here...",
+    "colorPlaceholder": "Try #A4CCD7, rgb(164, 204, 215), hsl(195, 37%, 74%), cmyk(24%, 5%, 0%, 16%), or oklch(82% 0.04 216)"
   },
   "meta": {
     "defaultDescription": "Nikolay Kost — JavaScript Developer. Building for the web since 2013.",
@@ -117,5 +129,38 @@
     "twitterTitle": "Nikolay Kost - JavaScript Developer",
     "twitterDescription": "I specialize in building exceptional web applications and creating efficient JavaScript solutions. Currently focusing on exciting new projects and open-source contributions. ✨",
     "twitterImageAlt": "Nikolay Kost - JavaScript Developer"
+  },
+  "site": {
+    "name": "Nikolay Kost"
+  },
+  "common": {
+    "copy": "Copy",
+    "copied": "✓ Copied"
+  },
+  "skills": {
+    "pragmatic": "Pragmatic code",
+    "tech": "Tech selection",
+    "performance": "Performance",
+    "mentorship": "Mentorship",
+    "architecture": "Architecture",
+    "hiring": "Hiring"
+  },
+  "tanks": {
+    "title": "TANK BATTLE",
+    "move": "Use W, A, S, D to move",
+    "shoot": "SPACE to shoot",
+    "collect": "Collect powerups:",
+    "helmet": "🛡️ Helmet - Temporary invincibility",
+    "star": "⭐ Star - Speed & firepower boost",
+    "tank": "🎮 Tank - Extra life",
+    "goal": "Destroy enemy tanks and survive!",
+    "start": "START GAME",
+    "gameOver": "GAME OVER",
+    "finalScore": "FINAL SCORE: {{score}}",
+    "levelReached": "LEVEL REACHED: {{level}}",
+    "again": "PLAY AGAIN",
+    "hintControls": "Controls: W, A, S, D to move | SPACE to shoot",
+    "hintGoal": "Destroy enemy tanks and collect powerups!",
+    "hintPowerups": "🛡️ Helmet - Invincibility | ⭐ Star - Speed boost | 🎮 Tank - Extra life"
   }
 }

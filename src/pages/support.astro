@@ -19,7 +19,7 @@ import { t } from "@/helpers/t";
             <div class="support-name">
               {a.name} <span class="support-ticker">{a.ticker}</span>
             </div>
-            <div class="support-network">{a.network}</div>
+            <div class="support-network">{t(`support.network.${a.ticker}`)}</div>
             <div class="support-address" title={a.address}>{a.address}</div>
           </div>
           <CopyButton value={a.address} client:visible />
