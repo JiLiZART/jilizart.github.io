@@ -117,7 +117,6 @@
     "base64CssBg": "CSS Background",
     "base64Paste": "Paste Base64 Code",
     "base64Download": "Download Image",
-    "tanksTitle": "Nikolay Kost — JavaScript Developer",
     "base64PastePlaceholder": "Paste your base64 encoded image data here...",
     "colorPlaceholder": "Try #A4CCD7, rgb(164, 204, 215), hsl(195, 37%, 74%), cmyk(24%, 5%, 0%, 16%), or oklch(82% 0.04 216)"
   },
@@ -144,23 +143,5 @@
     "mentorship": "Mentorship",
     "architecture": "Architecture",
     "hiring": "Hiring"
-  },
-  "tanks": {
-    "title": "TANK BATTLE",
-    "move": "Use W, A, S, D to move",
-    "shoot": "SPACE to shoot",
-    "collect": "Collect powerups:",
-    "helmet": "🛡️ Helmet - Temporary invincibility",
-    "star": "⭐ Star - Speed & firepower boost",
-    "tank": "🎮 Tank - Extra life",
-    "goal": "Destroy enemy tanks and survive!",
-    "start": "START GAME",
-    "gameOver": "GAME OVER",
-    "finalScore": "FINAL SCORE: {{score}}",
-    "levelReached": "LEVEL REACHED: {{level}}",
-    "again": "PLAY AGAIN",
-    "hintControls": "Controls: W, A, S, D to move | SPACE to shoot",
-    "hintGoal": "Destroy enemy tanks and collect powerups!",
-    "hintPowerups": "🛡️ Helmet - Invincibility | ⭐ Star - Speed boost | 🎮 Tank - Extra life"
   }
 }

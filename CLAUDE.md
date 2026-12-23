@@ -34,8 +34,8 @@ Cloudflare Pages builds `main` and serves both domains from one project: English
 - `BaseLayout.astro` owns the document shell: `<head>` SEO/OG/Twitter meta, dual (en+ru) JSON-LD person schema, `hreflang` links to the sibling domain, `ClientRouter`, the `Navbar`/`SiteFooter`, and the PostHog snippet. Visual content goes through `<slot />` inside `<main class="wrap-wide">`.
 
 ### Islands (React in Astro)
-- `src/islands/*.tsx` are interactive React components. They are explicitly hydrated where used with `client:load` (tools/games) or `client:visible` (`CopyButton`). Astro renders everything else as static HTML — keep logic in `.astro` unless interactivity is required.
-- **Active islands:** `ColorConverter` (`/color`), `Base64Converter` (`/base64`), `TankGame` (`/tanks`), `PostsSearch` (`/blog`), `CopyButton` (`/support`).
+- `src/islands/*.tsx` are interactive React components. They are explicitly hydrated where used with `client:load` (tools) or `client:visible` (`CopyButton`). Astro renders everything else as static HTML — keep logic in `.astro` unless interactivity is required.
+- **Active islands:** `ColorConverter` (`/color`), `Base64Converter` (`/base64`), `PostsSearch` (`/blog`), `CopyButton` (`/support`).
 - **Dormant islands:** `TweaksPanel`, `ClickSpark`, `Cursor`, `Cursors` are implemented but not mounted anywhere. `Cursors` is a Pusher-backed multiplayer-cursor demo. Don't assume they run in the live site.
 
 ### Theming
@@ -47,7 +47,6 @@ Cloudflare Pages builds `main` and serves both domains from one project: English
 
 ### Data & helpers
 - `src/data/socials.ts` — `SOCIALS`, `CRYPTO_ADDRESSES`, and inline brand SVG path strings (`SOCIAL_PATHS`). `src/data/tech.ts` — tech stack chips. Edit these rather than hardcoding links/icons in components.
-- `src/games/` — `TankGame.tsx` split into `render.ts` / `util.ts` / `types.ts`.
 - Path alias: **`@/*` → `src/*`** (tsconfig).
 
 ### i18n
