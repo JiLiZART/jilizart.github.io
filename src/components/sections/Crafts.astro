@@ -31,5 +31,38 @@ import { t } from "@/helpers/t";
         <span class="pill">ffi</span>
       </div>
     </article>
+    <article class="craft craft-hue" style="--h: 160;">
+      <span class="craft-tag">{t("crafts.faTag")}</span>
+      <h3 set:html={t("crafts.faTitle")} />
+      <p set:html={t("crafts.faP1")} />
+      <div class="pills">
+        <span class="pill">rust</span>
+        <span class="pill">tauri</span>
+        <span class="pill">wasm</span>
+        <span class="pill">security</span>
+      </div>
+    </article>
+
+    <article class="craft craft-hue" style="--h: 300;">
+      <span class="craft-tag">{t("crafts.oimgTag")}</span>
+      <h3 set:html={t("crafts.oimgTitle")} />
+      <p set:html={t("crafts.oimgP1")} />
+      <div class="pills">
+        <span class="pill">wasm</span>
+        <span class="pill">typescript</span>
+        <span class="pill">react</span>
+      </div>
+    </article>
+
+    <article class="craft craft-hue" style="--h: 20;">
+      <span class="craft-tag">{t("crafts.gitmTag")}</span>
+      <h3 set:html={t("crafts.gitmTitle")} />
+      <p set:html={t("crafts.gitmP1")} />
+      <div class="pills">
+        <span class="pill">rust</span>
+        <span class="pill">tui</span>
+        <span class="pill">git</span>
+      </div>
+    </article>
   </div>
 </section>

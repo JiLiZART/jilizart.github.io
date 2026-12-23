@@ -8,8 +8,8 @@
   },
   "overview": {
     "eyebrow": "Hey, I'm Nikolay 👋",
-    "role": "JavaScript Developer",
-    "intro": "I specialize in building exceptional web applications and creating efficient JavaScript solutions. Currently focusing on exciting new projects and open‑source contributions. ✨",
+    "role": "Product Engineer",
+    "intro": "I build web products end to end: React, Next.js and TypeScript on the front, Node on the back, Rust where speed matters. I lead frontend at Hodl Hodl and maintain BBob in the open.",
     "stackLabel": "Stack",
     "stackPrimary": "Primary language<br />since 2013",
     "frameworksLabel": "Frameworks",
@@ -23,16 +23,23 @@
     "langLabel": "Languages & Frameworks",
     "buildLabel": "Styling, Testing & Build",
     "infraLabel": "Infrastructure & DevOps",
-    "reachLabel": "Reach out"
+    "reachLabel": "Reach out",
+    "aiLabel": "AI & Agents",
+    "aiDesc": "Agentic coding is part of my daily workflow. The agent drafts; I own the review."
   },
   "experience": {
     "eyebrow": "Experience",
     "title": "Places I've helped build.",
-    "hodl": "Reimagined frontend infrastructure on top of Next.js — faster builds, cleaner data layer, a design system that scales with the team.",
-    "cube": "Helped built the UI Kit that backs Cube's SaaS, created JSON to SQL tokenizer and visualizer.",
-    "muse": "Improved Musescore & Ultimate Guitar — tablature rendering & BBCode pipelines from seconds to 15 ms.",
-    "skyeng": "Helped to built learner‑facing product surfaces for CIS largest online English school..",
-    "medialooks": "Designed single‑page applications for streaming and media‑production tooling."
+    "hodl": "Chose and built the frontend architecture for every company product on React + Next.js: CI/CD, a shared UI library on React Aria, Node.js API services. Lead the team.",
+    "cube": "Built complex components for the UI Kit behind Cube Cloud, wrote a JSON‑query → SQL parser and visualizer, tuned Core Web Vitals and React re‑renders.",
+    "muse": "Improved Musescore & Ultimate Guitar — tablature rendering & BBCode pipelines from seconds to 15 ms. Mentored 6 developers, interviewed for hiring.",
+    "skyeng": "Built and supported learner‑facing SPAs on Angular and Vue for the largest online English school in the CIS.",
+    "medialooks": "Designed single‑page applications for streaming and media‑production tooling.",
+    "hodlMeta": "JS Lead Developer · 2023 — now",
+    "cubeMeta": "Frontend Developer · 2022 — 2023",
+    "museMeta": "Frontend Developer · 2018 — 2022",
+    "skyengMeta": "Full Stack Developer · 2017",
+    "medialooksMeta": "Frontend Developer · 2017"
   },
   "crafts": {
     "eyebrow": "Open source",
@@ -44,16 +51,25 @@
     "bnetTag": "🎮 R&D",
     "bnetTitle": "<a href=\"https://github.com/w3gh/ghost.js\">Battle.net · reversed</a>",
     "bnetP1": "As part of R&amp;D, I reverse‑engineered (via Wireshark) and implemented the Battle.net protocol for Warcraft&nbsp;3 in Node.js. Some native C libraries are wired in via <a href=\"https://github.com/node-ffi/node-ffi\">node‑ffi</a>.",
-    "bnetP2": "A study in binary protocols, packet framing, and keeping a long‑running Node process honest."
+    "bnetP2": "A study in binary protocols, packet framing, and keeping a long‑running Node process honest.",
+    "faTag": "🔐 App",
+    "faTitle": "<a href=\"https://2fau.app\">2FAu</a>",
+    "faP1": "Local‑first, open‑source 2FA authenticator: a menu‑bar app for macOS, Windows and Linux plus a Chrome &amp; Firefox extension. One Rust core runs natively and as WASM; codes never leave the device.",
+    "oimgTag": "🖼 Tool",
+    "oimgTitle": "<a href=\"https://oimg.app\">oimg.app</a>",
+    "oimgP1": "Batch image optimizer that runs entirely in the browser. Drop assets, set options once, get optimized files, a ZIP and paste‑ready snippets. Nothing is uploaded.",
+    "gitmTag": "⌨️ CLI",
+    "gitmTitle": "<a href=\"https://github.com/JiLiZART/gitmedit\">gitmedit</a>",
+    "gitmP1": "Fast, distraction‑free git editor in Rust: nano‑style shortcuts and context‑aware modes for commits, merges and interactive rebase."
   },
   "contact": {
     "eyebrow": "Get in touch",
     "title": "Let's make something worth using.",
-    "body": "I'm taking on new frontend and infrastructure work. The fastest way to reach me is email or Telegram — I usually reply within a day.",
+    "body": "I'm taking on new product, frontend and infrastructure work. The fastest way to reach me is email or Telegram — I usually reply within a day.",
     "cv": "Download CV"
   },
   "footer": {
-    "tagline": "JavaScript developer, based remote. Building for the web since 2013.",
+    "tagline": "Product engineer, based remote. Building for the web since 2013.",
     "directLabel": "Direct",
     "codeLabel": "Code",
     "elsewhereLabel": "Elsewhere",
@@ -92,7 +108,7 @@
   },
   "post": {
     "back": "← All posts",
-    "authorBio": "JavaScript Developer · Building for the web since 2013"
+    "authorBio": "Product Engineer · Building for the web since 2013"
   },
   "donate": {
     "metaTitle": "Donate - Nikolay Kost",
@@ -121,13 +137,9 @@
     "colorPlaceholder": "Try #A4CCD7, rgb(164, 204, 215), hsl(195, 37%, 74%), cmyk(24%, 5%, 0%, 16%), or oklch(82% 0.04 216)"
   },
   "meta": {
-    "defaultDescription": "Nikolay Kost — JavaScript Developer. Building for the web since 2013.",
-    "homeTitle": "Nikolay Kost — JavaScript Developer",
-    "ogTitle": "Nikolay Kost - JavaScript Developer",
-    "ogDescription": "Nikolay Kost - JavaScript Developer specializing in web applications and efficient JavaScript solutions",
-    "twitterTitle": "Nikolay Kost - JavaScript Developer",
-    "twitterDescription": "I specialize in building exceptional web applications and creating efficient JavaScript solutions. Currently focusing on exciting new projects and open-source contributions. ✨",
-    "twitterImageAlt": "Nikolay Kost - JavaScript Developer"
+    "defaultDescription": "Product engineer building for the web since 2013: React, Next.js, TypeScript, Node, Rust. Frontend infrastructure, open source (BBob), AI‑assisted development. Open to remote work.",
+    "homeTitle": "Nikolay Kost — Product Engineer · React, TypeScript, Node, Rust",
+    "twitterImageAlt": "Nikolay Kost — Product Engineer"
   },
   "site": {
     "name": "Nikolay Kost"
@@ -143,5 +155,11 @@
     "mentorship": "Mentorship",
     "architecture": "Architecture",
     "hiring": "Hiring"
+  },
+  "notFound": {
+    "metaTitle": "Page not found — Nikolay Kost",
+    "title": "Page not found.",
+    "body": "This page does not exist or has moved.",
+    "back": "← Back to home"
   }
 }
