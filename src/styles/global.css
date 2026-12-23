@@ -87,6 +87,18 @@ a:hover { color: var(--link); filter: brightness(1.1); }
 
 img { display: block; max-width: 100%; }
 
+main a:focus-visible, .nav a:focus-visible, footer a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+main a { scroll-margin-block: 80px 16px; }
+#contact p a, .exp-card a, .craft p a, .craft h3 a span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#contact .btn:not(.ghost) { background: #1d4ed8; }
+#contact .btn:not(.ghost):focus-visible { outline-color: var(--link); }
+
 ::selection { background: var(--link); color: #fff; }
 
 /* ───────── Type scale ───────── */
@@ -141,7 +153,8 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 720px) {
     .nav-inner {
-        gap: 12px;
+        padding: 0 16px;
+        gap: 8px;
     }
 }
 .nav-brand {
@@ -164,6 +177,16 @@ img { display: block; max-width: 100%; }
 .nav ul a:hover { color: var(--ink); }
 .nav-cta { color: var(--link); font-size: 13px; font-weight: 500; }
 
+@media (max-width: 720px) {
+  .nav ul { gap: clamp(8px, 3vw, 20px); }
+  .nav ul a, .nav-cta { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-cta { white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .nav-brand-wrapper { display: none; }
+  .nav ul { gap: 8px; }
+}
+
 /* ───────── Wrapper ───────── */
 .wrap-wide {
     max-width: 1240px; margin: 0 auto;
@@ -178,16 +201,16 @@ img { display: block; max-width: 100%; }
         padding: 0 16px;
     }
 }
-section { scroll-margin-top: 80px; }
+section, #bbob { scroll-margin-top: 80px; }
 
 /* ───────── Bento grid ───────── */
 .bento {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-auto-rows: 148px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(148px, auto);
   gap: 16px;
 }
-@media (max-width: 880px) {
+@media (max-width: 1080px) {
   /* rows grow with content: chip tiles wrap to more lines on narrow screens */
   .bento { grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(140px, auto); }
 }
@@ -226,17 +249,6 @@ section { scroll-margin-top: 80px; }
 }
 .tile-sub { color: var(--ink-3); font-size: 14px; margin-top: 4px; }
 
-.tile-dev {
-    justify-content: center;
-    padding: 40px;
-}
-
-@media (max-width: 720px) {
-    .tile-dev {
-        padding: 20px;
-    }
-}
-
 .skills-list {
   list-style: none; margin: 14px 0 0; padding: 0;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -270,7 +282,7 @@ section { scroll-margin-top: 80px; }
 .r-2 { grid-row: span 2; }
 .r-3 { grid-row: span 3; }
 
-@media (max-width: 880px) {
+@media (max-width: 1080px) {
   .c-2,.c-3,.c-4,.c-5 { grid-column: span 3; }
   .c-6,.c-7,.c-8,.c-12 { grid-column: span 6; }
 }
@@ -285,6 +297,15 @@ section { scroll-margin-top: 80px; }
   grid-template-columns: repeat(6, 1fr);
   gap: 16px;
 }
+/* The pastel surfaces stay light in both themes. */
+.exp-card, .craft {
+  --ink: #1d1d1f;
+  --ink-2: #36363b;
+  --ink-3: #54545b;
+  --link: #1645ae;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
 .exp-card {
   position: relative;
   padding: 28px;
@@ -297,14 +318,16 @@ section { scroll-margin-top: 80px; }
 }
 .exp-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .exp-card-logo {
-  position: absolute;
-  top: 24px; right: 24px;
+  align-self: flex-end;
+  margin-bottom: auto;
+  flex-shrink: 0;
   height: 26px; width: auto;
   max-width: 140px;
   opacity: 0.75;
   pointer-events: none;
   color: var(--ink);
 }
+.exp-card-logo + .exp-card-title { margin-top: 16px; }
 .exp-card-logo svg { height: 100%; width: auto; display: block; }
 .exp-card-logo img { height: 100%; width: auto; display: block; }
 .exp-card-title {
@@ -389,11 +412,30 @@ section { scroll-margin-top: 80px; }
   border: 1px solid oklch(0.70 0.12 250 / 0.4);
 }
 .craft h3 { font-size: 28px; letter-spacing: -0.022em; font-weight: 660; margin: 0; }
-.craft h3 a { color: var(--ink); }
+.craft h3 a {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-height: 44px;
+  color: var(--ink);
+}
+.craft h3 a span {
+  color: var(--link);
+  font-size: 15px;
+  font-weight: 550;
+  letter-spacing: normal;
+}
+@media (max-width: 960px) {
+  .craft, .exp-card { padding: 20px; }
+}
+@media (min-width: 561px) and (max-width: 880px) {
+  .exp-medialooks { grid-column: span 2; min-height: auto; }
+}
 .craft h3 a:hover { color: var(--link); }
 .craft p { color: var(--ink-2); margin: 0; font-size: 15px; line-height: 1.55; }
 .craft p a { color: var(--link); }
-.craft .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.craft .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
 .pill {
   font-family: var(--mono); font-size: 11px;
   padding: 3px 8px;
@@ -423,15 +465,14 @@ section { scroll-margin-top: 80px; }
   filter: var(--chip-icon-filter, none);
   opacity: 0.95;
 }
-.chips-compact { gap: 4px; }
 .chips-compact .chip {
   padding: 2px 7px;
-  font-size: 10.5px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.3;
   gap: 4px;
 }
-.chips-compact .chip img { width: 9px; height: 9px; }
+.chips-compact .chip img { width: 12px; height: 12px; }
 
 /* Compact key-skills row (single inline list) */
 .key-skills-row {
@@ -480,7 +521,6 @@ section { scroll-margin-top: 80px; }
   filter: grayscale(0.1);
 }
 
-html.dark .logo-next { filter: invert(1); }
 
 /* ───────── CTA button (less round, bigger) ───────── */
 .btn {
