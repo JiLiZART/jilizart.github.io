@@ -30,5 +30,9 @@ test(".ru never exposes the /_ru prefix", async () => {
   const slash = await run("https://artkost.ru/blog", () =>
     new Response(null, { status: 308, headers: { location: "/_ru/blog/" } }));
   assert.equal(slash.status, 308);
-  assert.equal(slash.headers.get("location"), "/blog/");
+  assert.equal(slash.headers.get("location"), "https://artkost.ru/blog/");
+
+  const evil = await run("https://artkost.ru//evil.com", () =>
+    new Response(null, { status: 308, headers: { location: "/_ru//evil.com/" } }));
+  assert.equal(new URL(evil.headers.get("location")).hostname, "artkost.ru");
 });

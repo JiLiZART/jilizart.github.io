@@ -16,8 +16,9 @@ export async function onRequest({ request, env, next }) {
 
   // Asset server redirects (trailing slash) carry the internal prefix; hide it.
   const loc = res.headers.get("location");
-  if (!loc || !loc.startsWith(RU)) return res;
+  if (!loc || !(loc === RU || loc.startsWith(RU + "/"))) return res;
   const out = new Response(res.body, res);
-  out.headers.set("location", loc.slice(RU.length) || "/");
+  // Absolute on our origin: a bare "//host/" remainder would be a protocol-relative open redirect.
+  out.headers.set("location", url.origin + (loc.slice(RU.length) || "/"));
   return out;
 }
