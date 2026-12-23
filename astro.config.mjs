@@ -1,6 +1,6 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 import fs from "node:fs";
 import { resolveLang } from "./src/i18n/resolve.mjs";
 
@@ -37,10 +37,12 @@ const https = {
 
 export default defineConfig({
   site: SITE,
-  integrations: [react(), tailwind()],
+  integrations: [react()],
+  // v7 default "jsx" drops whitespace between inline tags; keep v5 output
+  compressHTML: true,
   vite: {
-    plugins: [i18nVirtual()],
-    css: { devSourcemap: true },
+    plugins: [tailwindcss(), i18nVirtual()],
+    dev: { sourcemap: { css: true } },
     server: { https },
     define: {
       "import.meta.env.CF_PAGES_URL": JSON.stringify(process.env.CF_PAGES_URL),

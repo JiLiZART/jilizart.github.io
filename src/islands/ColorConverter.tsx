@@ -73,7 +73,7 @@ const ColorConverter: React.FC = () => {
       label: "HEX",
       fn: (color) => {
           const rgb = color.to('srgb');
-          const [r, g, b] = rgb.coords.map((c) => Math.round(c * 255));
+          const [r, g, b] = rgb.coords.map((c) => Math.round((c ?? 0) * 255));
           const hex = rgbToHex(r, g, b);
 
           debugger;
@@ -87,7 +87,7 @@ const ColorConverter: React.FC = () => {
       label: "RGB",
       fn: (color) => {
         const rgb = color.to("srgb");
-        const [r, g, b] = rgb.coords.map((c) => Math.round(c * 255));
+        const [r, g, b] = rgb.coords.map((c) => Math.round((c ?? 0) * 255));
         return `rgb(${r}, ${g}, ${b})`;
       },
     },
@@ -97,9 +97,9 @@ const ColorConverter: React.FC = () => {
       fn: (color) => {
         const hsl = color.to("hsl");
         const [h, s, l] = [
-          Math.round(hsl.coords[0]),
-          Math.round(hsl.coords[1] * 100),
-          Math.round(hsl.coords[2] * 100),
+          Math.round((hsl.coords[0] ?? 0)),
+          Math.round((hsl.coords[1] ?? 0) * 100),
+          Math.round((hsl.coords[2] ?? 0) * 100),
         ];
         return `hsl(${h}, ${s}%, ${l}%)`;
       },
@@ -109,7 +109,7 @@ const ColorConverter: React.FC = () => {
       label: "CMYK",
       fn: (color) => {
         const rgb = color.to("srgb");
-        const [r, g, b] = rgb.coords.map((c) => Math.round(c * 255));
+        const [r, g, b] = rgb.coords.map((c) => Math.round((c ?? 0) * 255));
         const cmyk = rgbToCmyk(r, g, b);
         return `cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`;
       },
@@ -120,9 +120,9 @@ const ColorConverter: React.FC = () => {
       fn: (color) => {
         const oklch = color.to("oklch");
         const [l, c, h] = [
-          Math.round(oklch.coords[0] * 100),
-          Math.round(oklch.coords[1] * 100) / 100,
-          Math.round(oklch.coords[2]),
+          Math.round((oklch.coords[0] ?? 0) * 100),
+          Math.round((oklch.coords[1] ?? 0) * 100) / 100,
+          Math.round((oklch.coords[2] ?? 0)),
         ];
         return `oklch(${l}% ${c} ${h})`;
       },

@@ -8,7 +8,7 @@ const all = await getCollection("posts", ({ data }) => !data.draft);
 const posts = all
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .map((p) => ({
-    slug: p.slug,
+    slug: p.id,
     title: p.data.title,
     excerpt: p.data.excerpt,
     date: p.data.date.toISOString(),
