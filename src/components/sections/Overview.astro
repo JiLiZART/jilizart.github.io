@@ -5,57 +5,26 @@ import SocialRow from "../SocialRow.astro";
 import { t } from "@/helpers/t";
 ---
 <section id="overview">
-  <div class="bento" id="bento">
-    <div class="tile tile-dev c-8 r-2">
-      <div class="eyebrow">{t("overview.eyebrow")}</div>
-      <h1 class="h1" style="margin: 10px 0 18px; text-wrap: balance;">{t("overview.role")}</h1>
-      <p class="body-l" style="margin: 0; max-width: 560px;">{t("overview.intro")}</p>
+  <div class="intro">
+    <img src="/profile.jpeg" alt="" class="avatar" />
+    <div class="greeting">{t("overview.eyebrow")}</div>
+    <div class="intro-copy">
+      <h1 class="h1">{t("overview.role")}</h1>
+      <p class="specialty">{t("overview.specialityValue")}</p>
+      <p class="body-l">{t("overview.intro")}</p>
     </div>
+  </div>
 
-    <div class="tile c-4 r-2" style="padding: 0; border: none;">
-      <img src="/profile.jpeg" alt={t("site.name")} class="avatar" />
-    </div>
-
-    <div class="tile c-4 r-1" style="background: #F7DF1E; color: #000; border-color: transparent; flex-direction: row; align-items: center; justify-content: flex-start; gap: 20px;">
-      <div class="tile-super" style="color: #000; font-size: 72px; line-height: 1;">JS</div>
-      <div style="display: flex; flex-direction: column; gap: 4px;">
-        <div class="caption" style="color: rgba(0,0,0,.55);">{t("overview.stackLabel")}</div>
-        <div style="color: #000; font-weight: 600; font-size: 15px; line-height: 1.25;" set:html={t("overview.stackPrimary")}></div>
+  <div class="highlights">
+    <div class="tile ink project">
+      <h2 class="h2">BBob <span>{t("overview.openSourceLabel")}</span></h2>
+      <p>{t("overview.bbobDesc")}</p>
+      <div class="project-links">
+        <a href="#bbob">{t("overview.bbobStory")}</a>
+        <a href="https://github.com/jilizart/bbob">{t("crafts.source")}</a>
       </div>
     </div>
-
-    <div class="tile c-4 r-1" style="background: linear-gradient(135deg, oklch(0.96 0.04 250), oklch(0.94 0.05 210));">
-      <div class="caption">{t("overview.frameworksLabel")}</div>
-      <div>
-        <div class="tile-title" style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-          <img src="https://cdn.simpleicons.org/react/61DAFB" alt="" style="width: 20px; height: 20px;" />
-          <span>React</span>
-          <span style="color: var(--ink-3); font-weight: 400;">·</span>
-          <img src="https://cdn.simpleicons.org/nextdotjs/000000" alt="" class="logo-next" style="width: 20px; height: 20px;" />
-          <span>Next</span>
-          <span style="color: var(--ink-3); font-weight: 400;">·</span>
-          <img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="" style="width: 20px; height: 20px;" />
-          <span>Node</span>
-        </div>
-        <div class="tile-sub" style="display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
-          <img src="https://cdn.simpleicons.org/redux/764ABC" alt="" style="width: 14px; height: 14px;" /> Redux
-          <span>·</span>
-          <img src="https://cdn.simpleicons.org/vite/646CFF" alt="" style="width: 14px; height: 14px;" /> Vite
-          <span>·</span>
-          <img src="https://cdn.simpleicons.org/jest/C21325" alt="" style="width: 14px; height: 14px;" /> Jest
-        </div>
-      </div>
-    </div>
-
-    <div class="tile ink c-4 r-1">
-      <div class="caption" style="color: #8e8e93;">{t("overview.openSourceLabel")}</div>
-      <a target="_blank" href="https://github.com/jilizart/bbob">
-        <div class="tile-title">⚡️ BBob</div>
-        <div class="caption" style="color: #8e8e93;">{t("overview.bbobDesc")}</div>
-      </a>
-    </div>
-
-    <div class="tile c-4 r-1" style="background: linear-gradient(135deg, oklch(0.95 0.045 140), oklch(0.96 0.035 90)); align-items: center; justify-content: center; text-align: center;">
+    <div class="tile years" style="background: linear-gradient(135deg, oklch(0.95 0.045 140), oklch(0.96 0.035 90)); align-items: center; justify-content: center; text-align: center;">
       <div>
         <div class="tile-super" style="font-size: 64px;">
           {new Date().getFullYear() - 2013}<span style="color: var(--ink-3); font-weight: 500; font-size: 30px; margin-left: 4px;">{t("overview.yearsUnit")}</span>
@@ -63,8 +32,18 @@ import { t } from "@/helpers/t";
         <div class="caption" style="margin-top: 4px;">{t("overview.yearsCaption")}</div>
       </div>
     </div>
+  </div>
 
-    <div class="tile c-4 r-1" style="background: linear-gradient(135deg, oklch(0.96 0.03 var(--accent-h)), oklch(0.93 0.05 var(--accent-h)));">
+  <div class="bento" id="bento">
+    <div class="tile c-3" style="background: #F7DF1E; color: #000; border-color: transparent; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px;">
+      <div class="tile-super" style="color: #000; font-size: 56px; line-height: 1; white-space: nowrap;">JS</div>
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div class="caption" style="color: rgba(0,0,0,.7);">{t("overview.stackLabel")}</div>
+        <div style="color: #000; font-weight: 600; font-size: 15px; line-height: 1.25;" set:html={t("overview.stackPrimary")}></div>
+      </div>
+    </div>
+
+    <div class="tile c-3 pastel" style="background: linear-gradient(135deg, oklch(0.96 0.03 var(--accent-h)), oklch(0.93 0.05 var(--accent-h)));">
       <div class="caption">Codewars</div>
       <a target="_blank" href="https://codewars.com/users/JiLiZART">
         <img src="/codewars.svg" width="120" alt="Codewars" class="tile-title" />
@@ -73,9 +52,8 @@ import { t } from "@/helpers/t";
       </a>
     </div>
 
-    <div class="tile c-4 r-1" style="background: var(--bg-panel); padding: 20px 22px; justify-content: center; gap: 8px;">
+    <div class="tile c-6" style="background: var(--bg-panel); padding: 20px 22px; justify-content: center; gap: 8px;">
       <div class="caption">{t("overview.specialityLabel")}</div>
-      <div class="tile-title" style="margin-top: 4px;">{t("overview.specialityValue")}</div>
       <div class="key-skills-row" style="margin-top: 6px; gap: 5px;">
         {KEY_SKILLS.map((k) => (
           <span class="key-skill-pill" style="background: rgba(0,0,0,.04); color: var(--ink-2); border: 1px solid var(--line);">{t(`skills.${k}`)}</span>
@@ -83,33 +61,112 @@ import { t } from "@/helpers/t";
       </div>
     </div>
 
-    <div class="tile c-5 r-1" style="background: var(--bg-panel); justify-content: flex-start; gap: 10px; overflow: hidden;">
+    <div class="tile c-3" style="background: var(--bg-panel); justify-content: flex-start; gap: 10px;">
       <div class="caption">{t("overview.langLabel")}</div>
       <TechChips group="lang" />
     </div>
 
-    <div class="tile c-4 r-1" style="background: var(--bg-panel); justify-content: flex-start; gap: 10px; overflow: hidden;">
+    <div class="tile c-3" style="background: var(--bg-panel); justify-content: flex-start; gap: 10px;">
       <div class="caption">{t("overview.buildLabel")}</div>
       <TechChips group="build" />
     </div>
 
-    <div class="tile c-3 r-1" style="background: var(--bg-panel); justify-content: flex-start; gap: 10px; overflow: hidden;">
+    <div class="tile c-3" style="background: var(--bg-panel); justify-content: flex-start; gap: 10px;">
       <div class="caption">{t("overview.infraLabel")}</div>
       <TechChips group="infra" />
     </div>
 
-    <div class="tile c-4 r-1" style="background: var(--bg-panel); justify-content: flex-start; gap: 10px;">
+    <div class="tile c-3" style="background: var(--bg-panel); justify-content: flex-start; gap: 10px;">
       <div class="caption">{t("overview.aiLabel")}</div>
       <TechChips group="ai" />
       <div class="caption">{t("overview.aiDesc")}</div>
     </div>
+  </div>
 
-    <div class="tile c-8 r-1" style="background: var(--bg-panel); flex-direction: row; align-items: center; justify-content: space-between; gap: 24px;">
-      <div>
-        <div class="caption">{t("overview.reachLabel")}</div>
-        <div class="tile-title" style="margin-top: 6px;">@jilizart</div>
-      </div>
-      <SocialRow />
+  <div class="reach">
+    <div>
+      <div class="caption">{t("overview.reachLabel")}</div>
+      <div class="tile-title">@jilizart</div>
     </div>
+    <SocialRow />
   </div>
 </section>
+
+<style>
+  #overview {
+    --gap: 16px;
+    --inset: clamp(24px, 3vw, 40px);
+    display: grid;
+    gap: var(--gap);
+    overflow-wrap: anywhere;
+  }
+  .intro, .highlights {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    column-gap: var(--gap);
+  }
+  .intro {
+    grid-template-rows: 1fr auto;
+    background: var(--bg-card);
+    border-radius: var(--radius-l);
+    border: 1px solid var(--line);
+  }
+  .avatar {
+    grid-area: 1 / 2 / 3 / 3;
+    height: 0;
+    min-height: 100%;
+    aspect-ratio: auto;
+  }
+  .greeting {
+    align-self: end;
+    padding: var(--inset) var(--inset) 0;
+    font-weight: 500;
+  }
+  .intro-copy { padding: 12px var(--inset) var(--inset); }
+  h1, h2, p { margin: 0; text-wrap: pretty; }
+  .specialty { font-size: clamp(20px, 2vw, 26px); font-weight: 550; margin-top: 4px; }
+  .body-l { margin-top: 16px; max-width: 56ch; }
+  .project { padding: 24px var(--inset); gap: 8px; }
+  .project h2 span { font-size: 15px; font-weight: 500; letter-spacing: normal; margin-left: 8px; color: #c7c7cc; }
+  .project p { max-width: 60ch; color: #e5e5ea; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 0 16px; font-size: 15px; }
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 550;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .project-links a:hover { color: #f7df1e; }
+  .years { color: #161618; --ink-3: #45483c; }
+  .bento .tile { gap: 12px; }
+  .pastel { --ink: #161618; --ink-3: #45484e; color: var(--ink); }
+  .reach {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px var(--inset);
+  }
+  @media (max-width: 720px) {
+    #overview { --gap: 12px; --inset: 20px; }
+    .intro {
+      padding: var(--inset);
+      grid-template-columns: 64px minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      row-gap: 16px;
+    }
+    .avatar { grid-area: 1 / 1; min-height: 0; height: 64px; border-radius: 16px; }
+    .greeting { align-self: center; padding: 0; }
+    .intro-copy { grid-column: 1 / -1; padding: 0; }
+    .body-l { font-size: 17px; }
+    .project p { font-size: 16px; }
+    .highlights { grid-template-columns: 1fr; gap: var(--gap); }
+    .project { padding: 20px 20px 12px; }
+    .bento { grid-auto-rows: auto; }
+    .bento .tile { padding: 16px; }
+    .reach { flex-direction: column; align-items: flex-start; }
+  }
+</style>

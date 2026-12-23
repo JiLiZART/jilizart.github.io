@@ -18,10 +18,10 @@ export const SOCIAL_PATHS: Record<string, string> = {
 export const GMAIL_FULL_SVG = `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M0 5.457v13.91c0 .9.733 1.633 1.636 1.633h3.819V11.73L0 7.638v-2.18Z"/><path fill="#34A853" d="M18.545 21h3.819c.903 0 1.636-.733 1.636-1.636V5.457L18.545 9.55Z"/><path fill="#FBBC04" d="M18.545 4.638v6.91L24 7.456V5.457c0-1.851-2.114-2.906-3.6-1.795Z"/><path fill="#EA4335" d="M5.455 11.73V4.638L12 9.548l6.545-4.91v6.91L12 16.638Z"/><path fill="#C5221F" d="M0 5.457v2.181l5.455 4.092V4.638L3.6 3.66C2.114 2.55 0 3.605 0 5.457Z"/></svg>`;
 
 export const SOCIALS: Social[] = [
-  { label: "@mail",     href: "mailto:nk@artkost.dev",             slug: "gmail",    bg: null },
-  { label: "@telegram", href: "https://t.me/jilizart",             slug: "telegram", bg: "#4a8db8" },
-  { label: "@github",   href: "https://github.com/jilizart",       slug: "github",   bg: "#3a3a3a" },
-  { label: "@twitter",  href: "https://x.com/jilizart",            slug: "x",        bg: "#2a2a2a" },
+  { label: "Email",     href: "mailto:nk@artkost.dev",             slug: "gmail",    bg: null },
+  { label: "Telegram", href: "https://t.me/jilizart",             slug: "telegram", bg: "#4a8db8" },
+  { label: "GitHub",   href: "https://github.com/jilizart",       slug: "github",   bg: "#3a3a3a" },
+  { label: "X / Twitter",  href: "https://x.com/jilizart",            slug: "x",        bg: "#2a2a2a" },
   { label: "LinkedIn",  href: "https://linkedin.com/in/nkosturin", slug: "linkedin", bg: "#2c5e90" },
   { label: "CV",        href: "https://bit.ly/nkcv",               slug: "cv",       bg: "#5c7fad" },
 ];

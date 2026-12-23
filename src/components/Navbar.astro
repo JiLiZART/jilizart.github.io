@@ -7,21 +7,54 @@ const isActive = (p: string) => path === p || (p !== "/" && path.startsWith(p));
   <div class="nav-inner">
     <div class="nav-brand-wrapper">
       <div class="logo">
-        <img loading="eager" src="/profile.jpeg" alt={t("site.name")} class="logo-img" />
+        <img loading="eager" src="/profile.jpeg" alt="" class="logo-img" />
       </div>
       <a href="/" class="nav-brand">{t("site.name")}</a>
     </div>
     <ul>
-      <li><a href="/#overview" class:list={[{ active: isActive("/") && path === "/" }]}>{t("nav.overview")}</a></li>
+      <li><a href="/#overview" aria-current={path === "/" ? "location" : undefined}>{t("nav.overview")}</a></li>
       <li><a href="/#experience">{t("nav.experience")}</a></li>
       <li><a href="/#crafts">{t("nav.crafts")}</a></li>
       <!--<li><a href="/blog" class:list={[{ active: isActive("/blog") }]}>Blog</a></li>-->
-      <li><a href="/support" class:list={[{ active: isActive("/support") }]}>{t("nav.support")}</a></li>
+      <li><a href="/support" aria-current={isActive("/support") ? "page" : undefined}>{t("nav.support")}</a></li>
     </ul>
     <a class="nav-cta" href="mailto:nk@artkost.dev">{t("nav.cta")}</a>
   </div>
 </nav>
 
 <style>
-  .nav ul a.active { color: var(--ink); }
+  .nav ul a[aria-current] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
 </style>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav a[href^="/#"]'));
+    const sections = links.map(link => document.querySelector(link.hash));
+    if (!sections[0]) return;
+
+    const projects = document.getElementById("crafts");
+    let previous = -1;
+    function updateSection() {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      const current = atEnd || (projects && projects.getBoundingClientRect().bottom <= 120)
+        ? -1
+        : sections.findLastIndex(section => section && section.getBoundingClientRect().top <= 120);
+      if (current === previous) return;
+      previous = current;
+      links.forEach((link, index) => {
+        if (index === current) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    const controller = new AbortController();
+    window.addEventListener("scroll", updateSection, { signal: controller.signal, passive: true });
+    window.addEventListener("resize", updateSection, { signal: controller.signal });
+    document.addEventListener("astro:before-swap", () => controller.abort(), { once: true });
+    updateSection();
+  });
+</script>

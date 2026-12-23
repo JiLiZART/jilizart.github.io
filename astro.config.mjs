@@ -10,8 +10,6 @@ const SITE = lang === "ru" ? "https://artkost.ru" : "https://artkost.dev";
 function i18nVirtual() {
   const virtualId = "virtual:i18n";
   const resolvedId = "\0" + virtualId;
-  const readLocale = (l) =>
-    JSON.parse(fs.readFileSync(new URL(`./src/i18n/locales/${l}.json`, import.meta.url), "utf-8"));
   return {
     name: "i18n-virtual",
     resolveId(id) {
@@ -19,12 +17,11 @@ function i18nVirtual() {
     },
     load(id) {
       if (id !== resolvedId) return;
-      const dict = readLocale(lang);
-      const enDict = lang === "en" ? dict : readLocale("en");
+      // Let Vite track locale edits and invalidate the translator in dev.
       return (
         `export const lang = ${JSON.stringify(lang)};\n` +
-        `export const dict = ${JSON.stringify(dict)};\n` +
-        `export const enDict = ${JSON.stringify(enDict)};\n`
+        `export { default as dict } from "/src/i18n/locales/${lang}.json";\n` +
+        `export { default as enDict } from "/src/i18n/locales/en.json";\n`
       );
     },
   };

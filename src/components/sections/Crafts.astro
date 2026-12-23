@@ -1,68 +1,45 @@
 ---
 import { t } from "@/helpers/t";
+
+const projects = [
+  { id: "bbob", source: "https://github.com/jilizart/bbob", tags: ["javascript", "react", "parser", "ast"] },
+  { id: "bnet", source: "https://github.com/w3gh/ghost.js", tags: ["node.js", "protocol", "wireshark", "ffi"] },
+  { id: "fa", app: "https://2fau.app", source: "https://github.com/2fau/2fau-app", hue: 160, tags: ["rust", "tauri", "wasm", "security"] },
+  { id: "oimg", app: "https://oimg.app", hue: 300, tags: ["wasm", "typescript", "react"] },
+  { id: "gitm", source: "https://github.com/JiLiZART/gitmedit", hue: 20, tags: ["rust", "tui", "git"] },
+];
 ---
 <section id="crafts" class="section-spaced">
   <div class="eyebrow">{t("crafts.eyebrow")}</div>
   <h2 class="h1" style="margin: 8px 0 36px;">{t("crafts.title")}</h2>
 
   <div class="crafts">
-    <article class="craft craft-bbob">
-      <span class="craft-tag">{t("crafts.bbobTag")}</span>
-      <h3 set:html={t("crafts.bbobTitle")} />
-      <p set:html={t("crafts.bbobP1")} />
-      <p set:html={t("crafts.bbobP2")} />
-      <div class="pills">
-        <span class="pill">javascript</span>
-        <span class="pill">react</span>
-        <span class="pill">parser</span>
-        <span class="pill">ast</span>
-      </div>
-    </article>
-
-    <article class="craft craft-bnet">
-      <span class="craft-tag">{t("crafts.bnetTag")}</span>
-      <h3 set:html={t("crafts.bnetTitle")} />
-      <p set:html={t("crafts.bnetP1")} />
-      <p set:html={t("crafts.bnetP2")} />
-      <div class="pills">
-        <span class="pill">node.js</span>
-        <span class="pill">protocol</span>
-        <span class="pill">wireshark</span>
-        <span class="pill">ffi</span>
-      </div>
-    </article>
-    <article class="craft craft-hue" style="--h: 160;">
-      <span class="craft-tag">{t("crafts.faTag")}</span>
-      <h3 set:html={t("crafts.faTitle")} />
-      <p set:html={t("crafts.faP1")} />
-      <div class="pills">
-        <span class="pill">rust</span>
-        <span class="pill">tauri</span>
-        <span class="pill">wasm</span>
-        <span class="pill">security</span>
-      </div>
-    </article>
-
-    <article class="craft craft-hue" style="--h: 300;">
-      <span class="craft-tag">{t("crafts.oimgTag")}</span>
-      <h3 set:html={t("crafts.oimgTitle")} />
-      <p set:html={t("crafts.oimgP1")} />
-      <div class="pills">
-        <span class="pill">wasm</span>
-        <span class="pill">typescript</span>
-        <span class="pill">react</span>
-      </div>
-    </article>
-
-    <article class="craft craft-hue" style="--h: 20;">
-      <span class="craft-tag">{t("crafts.gitmTag")}</span>
-      <h3 set:html={t("crafts.gitmTitle")} />
-      <p set:html={t("crafts.gitmP1")} />
-      <div class="pills">
-        <span class="pill">rust</span>
-        <span class="pill">tui</span>
-        <span class="pill">git</span>
-      </div>
-    </article>
+    {projects.map(({ id, app, source, hue, tags }) => (
+      <article
+        id={id}
+        class:list={["craft", hue ? "craft-hue" : `craft-${id}`]}
+        style={hue ? `--h: ${hue}` : undefined}
+      >
+        <span class="craft-tag">{t(`crafts.${id}Tag`)}</span>
+        <div class="craft-heading">
+          <h3 id={`${id}-title`}>{t(`crafts.${id}Title`)}</h3>
+          {app && (
+            <a href={app} id={`${id}-app`} aria-labelledby={`${id}-app ${id}-title`}>
+              {t("crafts.app")}
+            </a>
+          )}
+          {source && (
+            <a href={source} id={`${id}-source`} aria-labelledby={`${id}-source ${id}-title`}>
+              {t("crafts.source")}
+            </a>
+          )}
+        </div>
+        <p set:html={t(`crafts.${id}P1`)} />
+        {(id === "bbob" || id === "bnet") && <p set:html={t(`crafts.${id}P2`)} />}
+        <div class="pills">
+          {tags.map(tag => <span class="pill">{tag}</span>)}
+        </div>
+      </article>
+    ))}
   </div>
 </section>
